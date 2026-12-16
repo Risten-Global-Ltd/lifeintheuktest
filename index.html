@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1015982583882591">
 <title>Life in the UK Practice Test 2026 — Free Mock Tests | YourUKHelpDesk</title>
-<meta name="description" content="Free Life in the UK practice tests. 15 realistic mock exams, 24 questions, 45-minute timer, instant results and full answer explanations. No sign-up required.">
+<meta name="description" content="Free Life in the UK practice tests. 26 realistic mock exams, 24 questions, 45-minute timer, instant results and full answer explanations. No sign-up required.">
 <link rel="canonical" href="https://www.youruklifetest.co.uk/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1B2A4A">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.youruklifetest.co.uk/og-image.png">
 <meta name="twitter:title" content="Life in the UK Practice Test — Free Mock Tests">
-<meta name="twitter:description" content="15 free mock tests, 733 practice questions, instant results. No sign-up.">
+<meta name="twitter:description" content="26 free mock tests, 733 practice questions, instant results. No sign-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -235,6 +235,7 @@ footer.foot .disclaim{font-size:.75rem;color:var(--navy-300);margin-top:1.5rem;p
     <p class="mt3" style="font-size:.82rem">
       <a href="/test-guide" style="color:var(--gold)">Test Guide</a> &nbsp;·&nbsp;
       <a href="/faq" style="color:var(--gold)">FAQ</a> &nbsp;·&nbsp;
+      <a href="/what-the-test-covers" style="color:var(--gold)">What the Test Covers</a> &nbsp;·&nbsp;
       <a href="/mock-test" style="color:var(--gold)">Mock Test</a> &nbsp;·&nbsp;
       <a href="/study-guide" style="color:var(--gold)">Study Guide</a> &nbsp;·&nbsp;
       <a href="/history-questions" style="color:var(--gold)">History Questions</a> &nbsp;·&nbsp;
@@ -342,6 +343,12 @@ function vLesson(slug){
       ${esc(L.memoryTip)}
     </div>
 
+    ${slug==='inventions'?`<div class="card mt4" style="border:2px solid var(--gold)"><h2 style="font-size:1.2rem">Test your knowledge</h2>
+      <p class="muted mt1" style="font-size:.9rem">Check what stuck: a 24-question timed mock on British inventions, or untimed practice with explanations.</p>
+      <div class="row mt3" style="justify-content:flex-start">
+        ${SETS.map((s,i)=>i).filter(i=>SET_META[i]&&/Inventions/.test(SET_META[i].t)).map(i=>`<button class="btn btn-primary btn-sm" onclick="startSet(${i})">${esc(SET_META[i].t.replace('Beyond the Basics Mock: ',''))} (24 Qs)</button>`).join('')}
+        <button class="btn btn-outline btn-sm" onclick="startStudy('inventions')">Untimed practice</button>
+      </div></div>`:''}
     <div class="row mt4">
       <button class="btn btn-primary" onclick="startStudy('${slug}')">${UNITS.some(u=>u.slug===slug)?'Practise these questions':"Practise this chapter's questions"}</button>
       <button class="btn btn-outline" onclick="go('study')">Back to Study Centre</button>
@@ -575,7 +582,7 @@ function vHome(){
       <button class="btn btn-outline-light btn-lg" onclick="go('study')">Start learning</button>
     </div>
     <dl class="stats">
-      <div><dt>Practice tests</dt><dd>15</dd></div>
+      <div><dt>Practice tests</dt><dd>${SETS.length}</dd></div>
       <div><dt>Format</dt><dd>24 Qs</dd></div>
       <div><dt>Question bank</dt><dd>733</dd></div>
     </dl>
@@ -594,6 +601,12 @@ function vHome(){
          ['✓','Honest results','Full breakdown of correct, incorrect and unanswered — reviewed question by question.']
         ].map(f=>`<div class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}
     </div>
+    <a class="card mt4" href="#lesson-inventions" onclick="go('lesson-inventions');return false" style="display:flex;gap:1rem;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--gold)">
+      <span aria-hidden="true" style="flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gold-50);display:flex;align-items:center;justify-content:center;font-size:1.7rem">💡</span>
+      <span><span class="num" style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600)">Beyond the Basics</span>
+      <strong style="font-size:1.05rem">British inventions and discoveries: the full list</strong>
+      <span class="muted" style="display:block;font-size:.88rem;margin-top:.2rem">From Baird and Watson-Watt to penicillin, DNA and the web. Read the list, then test your knowledge with a themed mock at the bottom.</span></span>
+    </a>
     <figure class="mt4" style="margin-left:0;margin-right:0"><img src="/img-what-is-the-uk.jpg" alt="Visitors in front of a collage of the four nations: a Scottish castle and mountains, an English village, a Welsh castle and the Giant&#x27;s Causeway in Northern Ireland, with the Union flag and Big Ben" width="1280" height="720" loading="lazy" style="width:100%;height:auto;border-radius:.6rem;display:block"></figure>
     <div class="card mt4">
       <h3 style="font-size:1.05rem">Prefer a book?</h3>
@@ -807,6 +820,24 @@ function vRun(){
   </div></div>`;
 }
 
+
+function chapterBreakdown(){
+  const rows={};
+  T.qs.forEach(q=>{ const r=rows[q.ch]||(rows[q.ch]={t:0,c:0}); r.t++; if(T.answers[q.id]===q.correct) r.c++; });
+  const list=Object.keys(rows).map(k=>({slug:k,title:chTitle(k),t:rows[k].t,c:rows[k].c,pct:Math.round(rows[k].c/rows[k].t*100)}));
+  if(list.length<2) return '';
+  const weak=list.slice().sort((a,b)=>a.pct-b.pct||b.t-a.t)[0];
+  const showWeak=weak.pct<75;
+  return `<div class="card mt3"><h3 style="font-size:1.05rem">Your score by chapter</h3>
+    <p class="muted" style="font-size:.85rem;margin-top:.25rem">Chapters under 75% are marked so you know where to revise next.</p>
+    <div class="mt3">${list.sort((a,b)=>a.pct-b.pct).map(r=>`<div style="margin-bottom:.75rem">
+      <div style="display:flex;justify-content:space-between;gap:1rem;font-size:.88rem"><span>${esc(r.title)}</span><strong style="color:${r.pct>=75?'var(--success)':'var(--error)'}">${r.c}/${r.t} &middot; ${r.pct}%</strong></div>
+      <div style="height:8px;background:var(--navy-50);border-radius:99px;overflow:hidden;margin-top:.25rem" role="img" aria-label="${esc(r.title)}: ${r.pct} per cent"><div style="height:100%;width:${r.pct}%;background:${r.pct>=75?'var(--success)':'var(--gold)'}"></div></div>
+    </div>`).join('')}</div>
+    ${showWeak?`<div class="row mt2" style="justify-content:flex-start"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${weak.slug}')">Revise: ${esc(weak.title)}</button><button class="btn btn-outline btn-sm" onclick="startStudy('${weak.slug}')">Practise it</button></div>`:'<p class="mt2" style="font-size:.88rem;color:var(--success);font-weight:700">Every chapter is at or above the pass line. Try a different mock to confirm.</p>'}
+  </div>`;
+}
+
 function vResult(){
   const r=T.result;
   return `<div class="page"><div class="narrow">
@@ -822,6 +853,7 @@ function vResult(){
         <div><dt>Unanswered</dt><dd style="color:var(--navy-400)">${r.unanswered}</dd></div>
       </dl>
     </div>
+    ${chapterBreakdown()}
     <div class="note">Saved to this browser \u2014 no account needed. Your score and the questions you missed
       now feed into <button class="btn btn-sm btn-outline" style="margin-left:.35rem" onclick="go('dashboard')">My Progress</button></div>
     <!-- AD SLOT: results-page. Safe placement: below the score summary and
