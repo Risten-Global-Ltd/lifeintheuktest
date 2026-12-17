@@ -750,11 +750,13 @@ function vTests(){
   return `<div class="page"><div class="wrap">
     <h1 style="font-size:1.9rem">Practice tests</h1>
     <p class="muted mt1">Each test mirrors the real exam format: 24 multiple-choice questions, 45 minutes, 75% pass mark.</p>
+    <div class="card mt3"><h3 style="font-size:1rem">Read a lesson first</h3>
+      <div class="row mt2" style="justify-content:flex-start;gap:.5rem">${CHAPTERS.filter(c=>LESSONS[c.slug]).map(c=>`<button class="btn btn-outline btn-sm" onclick="go('lesson-${c.slug}')">${esc(c.title)}</button>`).join('')}${UNITS.filter(u=>u.lesson&&LESSONS[u.slug]).map(u=>`<button class="btn btn-secondary btn-sm" onclick="go('lesson-${u.slug}')">${esc(u.title)}</button>`).join('')}</div></div>
     <div class="grid grid-2 mt4">
       ${tests.map(t=>`<div class="card">
         <h3>${t.t}</h3><p>${t.d}</p>
         <p class="muted mt2" style="font-size:.8rem">◷ 45 min &nbsp;·&nbsp; ▤ 24 questions</p>
-        ${/Inventions/.test(t.t)?`<button class="btn btn-secondary mt3" style="width:100%" onclick="go('lesson-inventions')">Read the lesson first</button>`:''}
+        ${/Inventions/.test(t.t)?`<button class="btn btn-secondary mt3" style="width:100%" onclick="go('lesson-inventions')">Read the lesson first</button>`:`<button class="btn btn-secondary mt3" style="width:100%" onclick="go('study')">Read the lessons first</button>`}
         <button class="btn btn-primary mt3" style="width:100%" onclick="startSet(${t.n-1})">Take the test</button>
       </div>`).join('')}
     </div>
