@@ -47,9 +47,10 @@ main h2{font-size:1.4rem;margin:2rem 0 .8rem}
 footer{background:var(--navy-800);color:var(--navy-300);padding:2rem 0;font-size:.8rem;margin-top:2rem}
 footer a{color:var(--gold)}
 
-.bookwrap{display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1.5rem}
-.bookwrap img{width:240px;max-width:100%;height:auto;border-radius:.4rem;box-shadow:0 3px 14px rgba(0,0,0,.3)}
-.bookwrap .txt{flex:1;min-width:240px}
+.bookwrap{display:flex;flex-direction:column;gap:1.4rem;align-items:center;margin:0 auto 2rem}
+.bookwrap>a{display:block;text-align:center;line-height:0}
+.bookwrap img{display:block;margin:0 auto;width:240px;max-width:100%;height:auto;border-radius:.4rem;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+.bookwrap .txt{width:100%}
 .btns a{display:inline-block;margin:.3rem .5rem .3rem 0;background:var(--gold);color:var(--navy-800);font-weight:700;text-decoration:none;padding:.75rem 1.3rem;border-radius:.6rem;font-family:Arial,sans-serif}
 .btns a.alt{background:#fff;border:2px solid var(--gold);color:var(--navy)}
 main ul{padding-left:1.3rem;margin-bottom:1.1rem}main li{margin-bottom:.45rem}
