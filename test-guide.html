@@ -49,6 +49,8 @@ main h3{font-size:1.05rem;color:var(--navy);margin:1.4rem 0 .5rem}
 .reviewed{font-size:.78rem;color:var(--navy-400);border-top:1px solid var(--navy-100);padding-top:1rem;margin-top:2.5rem}
 footer{background:var(--navy-800);color:var(--navy-300);padding:2rem 0;font-size:.8rem;margin-top:2rem}
 footer a{color:var(--gold)}
+.adslot{display:none;min-height:90px;margin:2rem 0;border-radius:8px;background:#EEF2FA;align-items:center;justify-content:center}
+html[data-ads="on"] .adslot{display:flex}
 </style>
 </head>
 <body>
@@ -102,6 +104,7 @@ footer a{color:var(--gold)}
 <h2 id="book">How do you book it?</h2>
 <p>The test is booked online through the official GOV.UK booking system, at a registered test centre near you, for a fee set by the government (this fee changes from time to time, so check the current amount on GOV.UK rather than trusting a number quoted elsewhere, including here). You'll usually be able to choose from a number of test centres and available time slots.</p>
 
+<div class="adslot" data-ad-slot="test-guide-mid" aria-hidden="true"></div>
 <h2 id="id">What do you need to bring?</h2>
 <p>You'll need valid, acceptable photo identification (commonly a passport, biometric residence permit, or another document from the accepted list) and proof of your current address, exactly as specified in your booking confirmation. Test centres are strict about this &mdash; turning up with the wrong documents typically means you can't sit the test and may lose your fee, so read your confirmation email carefully rather than assuming.</p>
 
@@ -147,6 +150,7 @@ footer a{color:var(--gold)}
 </div>
 <p class="reviewed">Last reviewed: this guide reflects the general test format and process as commonly described in public guidance. Specific figures such as fees, exemption criteria, and accepted identification documents change over time &mdash; always confirm current details at <a href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener">gov.uk/life-in-the-uk-test</a> before booking or relying on this page.</p>
 
+<div class="adslot" data-ad-slot="test-guide-bottom" aria-hidden="true"></div>
 </div></main>
 
 <footer><div class="wrap">
