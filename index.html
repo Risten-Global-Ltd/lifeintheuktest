@@ -470,7 +470,7 @@ function dailyCard(){
     return `<button class="ans ${cls}" ${rec?'disabled':''} onclick="dailyAnswer('${l}')"><span class="letter">${l}</span><span class="txt">${esc(q[l])}${mark}</span></button>`;
   }).join('');
   const after=rec?`<div class="explain mt3"><p style="font-weight:700;color:${rec.ok?'var(--success)':'var(--error)'}">${rec.ok?'Correct. Well done.':'Not quite. The answer is '+q.correct+'.'}</p><p class="why mt1">${esc(q.why)}</p>
-    <div class="row mt3" style="justify-content:flex-start"><button class="btn btn-primary btn-sm" onclick="startStudy('${q.ch}')">Study ${esc(chTitle(q.ch))}</button><button class="btn btn-outline btn-sm" onclick="go('tests')">Take a practice test</button><button class="btn btn-outline btn-sm" id="dailyshare" onclick="dailyShare()">Share today's question</button></div>
+    <div class="row mt3" style="justify-content:flex-start"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${q.ch}')">Read the lesson</button><button class="btn btn-primary btn-sm" onclick="startStudy('${q.ch}')">Practise ${esc(chTitle(q.ch))}</button><button class="btn btn-outline btn-sm" onclick="go('tests')">Take a practice test</button><button class="btn btn-outline btn-sm" id="dailyshare" onclick="dailyShare()">Share today's question</button></div>
     <p class="muted mt3" style="font-size:.85rem">Come back tomorrow for a new question and to keep your streak going.${dailyMem.best>1?' Best streak: '+dailyMem.best+' days.':''}</p></div>`:'';
   const yday=`<details class="mt3"><summary style="cursor:pointer;font-size:.85rem;color:var(--navy-600)">Yesterday's question and answer</summary><p class="mt2" style="font-size:.9rem"><strong>${esc(yq.text)}</strong></p><p class="mt1" style="font-size:.88rem">Answer: ${yq.correct}. ${esc(yq[yq.correct])}${yrec?(yrec.ok?' (you got it right)':' (you missed it)'):''}</p><p class="muted mt1" style="font-size:.85rem">${esc(yq.why)}</p></details>`;
   return `<div class="card dailycard" id="daily" style="border:2px solid var(--gold)">${head}<p class="q mt2" style="font-size:1.1rem;font-weight:600">${esc(q.text)}</p><div class="answers mt3">${opts}</div>${after}${yday}</div>`;
@@ -754,6 +754,7 @@ function vTests(){
       ${tests.map(t=>`<div class="card">
         <h3>${t.t}</h3><p>${t.d}</p>
         <p class="muted mt2" style="font-size:.8rem">◷ 45 min &nbsp;·&nbsp; ▤ 24 questions</p>
+        ${/Inventions/.test(t.t)?`<button class="btn btn-secondary mt3" style="width:100%" onclick="go('lesson-inventions')">Read the lesson first</button>`:''}
         <button class="btn btn-primary mt3" style="width:100%" onclick="startSet(${t.n-1})">Take the test</button>
       </div>`).join('')}
     </div>
@@ -955,7 +956,8 @@ function vResult(){
               ${l===q.correct?'<span class="badge-ico ok">✓</span>':''}
               ${sel===l&&l!==q.correct?'<span class="badge-ico no">✕</span>':''}</button>`}).join('')}</div>
           <div class="explain"><p class="meta">Your answer: <strong style="color:var(--navy)">${sel||'Not answered'}</strong> · Correct answer: <strong style="color:var(--success)">${q.correct}</strong></p>
-          <p class="why">${esc(q.why)}</p></div>
+          <p class="why">${esc(q.why)}</p>
+          ${LESSONS[q.ch]?`<p class="mt2"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${q.ch}')">Read the lesson: ${esc(chTitle(q.ch))}</button></p>`:''}</div>
         </div>`}).join('')}
     </div>
   </div></div>`;
