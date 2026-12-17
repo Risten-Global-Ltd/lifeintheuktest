@@ -506,8 +506,28 @@ function closeNav(){
 }
 
 function go(v){ closeNav(); if(timerId){clearInterval(timerId);timerId=null;} view=v; T=null;
-  if(history.replaceState) history.replaceState(null, '', v==='home' ? location.pathname : '#'+v);
+  navPush(v,true);
   render(); window.scrollTo(0,0); }
+
+/* ---------- Back navigation: every screen is a history entry, so the browser/phone Back button steps through the site instead of leaving it ---------- */
+let navDepth = 0;
+function navPush(v, shareable){
+  if(!history.pushState) return;
+  const url = v==='home' ? location.pathname : (shareable ? '#'+v : location.pathname+location.search);
+  if(history.state && history.state.v===v && shareable){ history.replaceState({v,d:navDepth},'',url); return; }
+  navDepth++; history.pushState({v,d:navDepth},'',url);
+}
+function navBack(){ if(navDepth>0) history.back(); else go('home'); }
+function testActive(){ return (view==='run'||view==='studyrun') && T && !T.done; }
+window.addEventListener('popstate', function(e){
+  if(testActive() && !confirm('Leave this test? Your answers so far will be lost.')){
+    history.pushState({v:view,d:navDepth},'',location.pathname+location.search); return; }
+  if(timerId){clearInterval(timerId);timerId=null;}
+  const st = e.state, h=(location.hash||'').replace('#','');
+  navDepth = st && st.d!=null ? st.d : 0;
+  const target = validViews.includes(h) ? h : 'home';
+  view = target; T=null; closeNav(); render(); window.scrollTo(0,0);
+});
 
 /* ---------- Test engine ---------- */
 function startSet(i){
@@ -515,7 +535,7 @@ function startSet(i){
   const secs = 45*60;
   T = {title:(SET_META[i]&&SET_META[i].t)||('Life in the UK Practice Test '+(i+1)), qs, answers:{}, flags:new Set(), idx:0,
        deadline:Date.now()+secs*1000, done:false, confirm:false, result:null};
-  view='run'; render(); window.scrollTo(0,0);
+  view='run'; navPush('run',false); render(); window.scrollTo(0,0);
   timerId = setInterval(tick,1000);
 }
 
@@ -523,7 +543,7 @@ function startTest(count, title, pool){
   const qs = shuffle(pool||Q).slice(0,count);
   const secs = Math.round(count/24*45*60);
   T = {title, qs, answers:{}, flags:new Set(), idx:0, deadline:Date.now()+secs*1000, done:false, confirm:false, result:null};
-  view='run'; render(); window.scrollTo(0,0);
+  view='run'; navPush('run',false); render(); window.scrollTo(0,0);
   timerId = setInterval(tick,1000);
 }
 
@@ -551,22 +571,25 @@ function finish(){
   T.result={correct,unanswered,incorrect:total-correct-unanswered,total,pct,passed:pct>=75};
   T.done=true; T.confirm=false;
   recordAttempt({title:T.title,correct,total,pct,passed:T.result.passed,at:Date.now()}, T.qs, T.answers);
-  view='result'; render(); window.scrollTo(0,0);
+  view='result'; if(history.replaceState) history.replaceState({v:'result',d:navDepth},'',location.pathname+location.search); render(); window.scrollTo(0,0);
 }
 
 /* ---------- Study mode ---------- */
 let S=null;
 function startStudy(slug){
   S={slug, qs:shuffle(Q.filter(q=>UNITS.some(u=>u.slug===slug)?(slug==='inventions'?q.tag==='inventions':(q.units||[]).includes(slug)):q.ch===slug)), idx:0, sel:null, right:0, seen:0};
-  view='studyrun'; render(); window.scrollTo(0,0);
+  view='studyrun'; navPush('studyrun',false); render(); window.scrollTo(0,0);
 }
 function studyPick(l){ if(S.sel) return; S.sel=l; S.seen++; if(l===S.qs[S.idx].correct) S.right++; render(); }
 function studyNext(){ S.sel=null; S.idx++; render(); window.scrollTo(0,0); }
 
 /* ---------- Views ---------- */
+function backBar(){
+  return `<div class="wrap" style="padding-top:1rem"><button class="btn btn-outline btn-sm" onclick="navBack()" aria-label="Go back to the previous page">\u2190 Back</button></div>`;
+}
 function render(){
   const app=document.getElementById('app');
-  app.innerHTML = ({home:vHome,tests:vTests,study:vStudy,studyrun:vStudyRun,run:vRun,result:vResult,dashboard:vDash,privacy:vPrivacy,terms:vTerms,cookies:vCookies,about:vAbout,'lesson-values':()=>vLesson('values'),'lesson-whatis':()=>vLesson('whatis'),'lesson-history1':()=>vLesson('history1'),'lesson-history2':()=>vLesson('history2'),'lesson-society':()=>vLesson('society'),'lesson-govt1':()=>vLesson('govt1'),'lesson-govt2':()=>vLesson('govt2'),'lesson-inventions':()=>vLesson('inventions'),people:vKnowledgePeople,mistakes:vMistakes}[view]||vHome)();
+  app.innerHTML = (view==='home'?'':backBar()) + ({home:vHome,tests:vTests,study:vStudy,studyrun:vStudyRun,run:vRun,result:vResult,dashboard:vDash,privacy:vPrivacy,terms:vTerms,cookies:vCookies,about:vAbout,'lesson-values':()=>vLesson('values'),'lesson-whatis':()=>vLesson('whatis'),'lesson-history1':()=>vLesson('history1'),'lesson-history2':()=>vLesson('history2'),'lesson-society':()=>vLesson('society'),'lesson-govt1':()=>vLesson('govt1'),'lesson-govt2':()=>vLesson('govt2'),'lesson-inventions':()=>vLesson('inventions'),people:vKnowledgePeople,mistakes:vMistakes}[view]||vHome)();
 }
 
 function vHome(){
@@ -1091,6 +1114,7 @@ const validViews = ['home','tests','study','dashboard','privacy','terms','cookie
 const initialHash = (location.hash || '').replace('#','');
 if (validViews.includes(initialHash)) view = initialHash;
 
+if(history.replaceState) history.replaceState({v:view,d:0},'',location.href);
 render();
 renderConsent();
 </script>
