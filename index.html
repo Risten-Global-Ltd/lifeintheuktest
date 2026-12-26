@@ -627,6 +627,17 @@ function retake(){
   if(!s){ go('tests'); return; }
   if(s.kind==='set') startSet(s.i); else startTest(s.count,s.title,s.pool);
 }
+function missedQs(){ return T.qs.filter(q=>T.answers[q.id]!==q.correct); }
+/* Retry only the questions that were wrong or left unanswered */
+function retakeMissed(){
+  const m=missedQs();
+  if(!m.length) return;
+  startTest(m.length,'Missed questions ('+m.length+')',m);
+}
+function missedBtn(){
+  const n=missedQs().length;
+  return n?`<button class="btn btn-secondary" onclick="retakeMissed()">Retry the ${n} I missed</button>`:'';
+}
 function retakeLabel(){
   const s=T&&T.src;
   return (s&&s.kind==='rand'&&!s.pool)?'\u21bb Try a new set of '+s.count+' questions':'\u21bb Retake this test';
@@ -959,6 +970,10 @@ function vResult(){
       <div class="pct">${r.pct}%</div>
       <div class="verdict ${r.passed?'pass':'fail'}">${r.passed?'✓ PASS':'KEEP GOING'}</div>
       ${!r.passed?`<p class="muted mt2">You need ${Math.ceil(r.total*0.75)} correct answers to reach the practice pass mark.</p>`:''}
+      <div class="row mt3" style="justify-content:center">
+        <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
+        ${missedBtn()}
+      </div>
       <dl class="breakdown">
         <div><dt>Correct</dt><dd style="color:var(--success)">${r.correct}</dd></div>
         <div><dt>Incorrect</dt><dd style="color:var(--error)">${r.incorrect}</dd></div>
@@ -973,6 +988,7 @@ function vResult(){
     <div class="adslot" data-ad-slot="results-top" aria-hidden="true"></div>
     <div class="row mt3">
       <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
+      ${missedBtn()}
       <button class="btn btn-outline" onclick="go('tests')">Take another test</button>
       <button class="btn btn-secondary" onclick="go('dashboard')">View progress</button>
     </div>
@@ -994,6 +1010,7 @@ function vResult(){
     </div>
     <div class="row mt4">
       <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
+      ${missedBtn()}
       <button class="btn btn-outline" onclick="go('tests')">Take another test</button>
     </div>
   </div></div>`;
