@@ -404,3 +404,16 @@ footer.foot .disclaim{font-size:.75rem;color:var(--on-deep-3);margin-top:var(--s
 }
 @media(min-width:700px) and (max-width:1099px){.grid-4{grid-template-columns:repeat(2,1fr)}}
 .pathway,.subject{align-items:stretch}
+
+/* Practice tests: "Read a lesson first" picker */
+.lessonpick{padding:1.5rem 1.25rem}
+.lessonpick h2{font-family:var(--font-display);font-size:1.35rem;margin:0}
+.lessonpick>p{margin:.3rem 0 0;font-size:.92rem}
+.lp-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);margin:1.4rem 0 .6rem}
+.lp-grid{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;grid-template-columns:1fr}
+.lp-tile{width:100%;display:flex;align-items:center;gap:.75rem;text-align:left;min-height:48px;padding:.6rem .9rem;border:1px solid var(--border);border-radius:var(--radius-md,10px);background:var(--surface);color:var(--text);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:border-color .15s,background .15s}
+.lp-tile::after{content:"\2192";margin-left:auto;color:var(--accent-ink);flex:none}
+.lp-tile:hover{border-color:var(--accent);background:var(--accent-wash)}
+.lp-n{flex:none;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--accent-wash);color:var(--accent-ink);font-size:.8rem;font-weight:700}
+@media(min-width:620px){.lp-grid{grid-template-columns:repeat(2,1fr)}.lessonpick{padding:1.75rem}}
+@media(min-width:1000px){.lp-grid{grid-template-columns:repeat(3,1fr)}}
