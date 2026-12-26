@@ -547,15 +547,22 @@ function examStrip(){
     <p class="muted center mt3" style="max-width:64ch;margin-inline:auto">These are the official requirements for the Life in the UK Test. The practice questions, lessons and mock exams on this site are an independent resource, not the official test.</p>
   </div></section>`;
 }
+function cardPic(n,sizes,w,h,glyph){
+  if(!n) return `<div class="media media--card is-placeholder" data-glyph="${glyph||'◈'}" aria-hidden="true"></div>`;
+  const ss=e=>[480,768,1200].map(x=>`/images/${n}-${x}.${e} ${x}w`).join(', ');
+  return `<figure class="media media--card" style="margin:0"><picture><source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}"><img src="/images/${n}-768.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></picture></figure>`;
+}
+const CARD_SIZES='(min-width:1100px) 290px, (min-width:700px) 45vw, 92vw';
+const CHAPTER_IMG={values:'chapter-01-uk-values',history1:'chapter-03-early-britain',history2:'chapter-04-modern-britain',society:'chapter-05-british-society',govt1:'chapter-06-government-democracy'}; // whatis (map) and govt2 (gavel) held for replacement
 function vHome(){
   const pod = personOfDay();
   const pathways = [
-    {t:'Study Centre',d:'Written lessons on every chapter and topic, with key terms and memory aids.',img:'pw-01-study-centre',g:'◈',a:`href="/#study" onclick="go('study');return false"`,alt:'A heritage study desk with leather-bound books, a brass armillary sphere and an open illustrated book'},
-    {t:'Practice Tests',d:`${SETS.length} mock tests and quick practice sessions of 10, 20 or 24 questions.`,img:'pw-02-practice-tests',g:'✎',a:`href="/#tests" onclick="go('tests');return false"`,alt:'A learner studying at a desk with a notebook and laptop'},
-    {t:'Knowledge Bank',d:'The people, places and events that come up again and again.',g:'❖',a:`href="/#people" onclick="go('people');return false"`},
-    {t:'Timed Mock Examinations',d:'24 questions, 45 minutes and a 75% pass mark: the real format.',g:'⏱',a:`href="/mock-test" onclick="startRandomMock();return false"`},
-    {t:'Topic-Based Revision',d:'Ten topic lessons with targeted question sets, from inventions to the law.',g:'☰',a:`href="/study-guide"`},
-    {t:'My Progress',d:'See your weak areas and results. Saved on this device only.',g:'◎',a:`href="/#dashboard" onclick="go('dashboard');return false"`},
+    {t:'Study Centre',d:'Written lessons on every chapter and topic, with key terms and memory aids.',img:'community-library',g:'◈',a:`href="/#study" onclick="go('study');return false"`,alt:''},
+    {t:'Practice Tests',d:`${SETS.length} mock tests and quick practice sessions of 10, 20 or 24 questions.`,img:'learner-home-study',g:'✎',a:`href="/#tests" onclick="go('tests');return false"`,alt:'A learner studying at a desk with a notebook and laptop'},
+    {t:'Knowledge Bank',img:'knowledge-bank',d:'The people, places and events that come up again and again.',g:'❖',a:`href="/#people" onclick="go('people');return false"`},
+    {t:'Timed Mock Examinations',img:'timed-mock-examinations',d:'24 questions, 45 minutes and a 75% pass mark: the real format.',g:'⏱',a:`href="/mock-test" onclick="startRandomMock();return false"`},
+    {t:'Topic-Based Revision',img:'topic-based-revision',d:'Ten topic lessons with targeted question sets, from inventions to the law.',g:'☰',a:`href="/study-guide"`},
+    {t:'My Progress',img:'my-progress',d:'See your weak areas and results. Saved on this device only.',g:'◎',a:`href="/#dashboard" onclick="go('dashboard');return false"`},
     {t:'Test Guide',d:'How the real test works, how to book it, and what to expect on the day.',g:'✓',a:`href="/test-guide"`}
   ];
   return `
@@ -571,9 +578,10 @@ function vHome(){
     <p class="muted center" style="max-width:60ch;margin:.75rem auto 0">Most sites hand you 24 questions and a score. We'd rather you understood the material well enough that the score takes care of itself.</p>
     <div class="grid grid-4 mt4">
       ${pathways.map(p=>`<a class="card clickable pathway" ${p.a}>
-        ${p.img?`<figure class="media media--card" style="margin:0"><img src="/images/${p.img}-640.webp" srcset="/images/${p.img}-640.webp 640w, /images/${p.img}-960.webp 960w" sizes="(min-width:1100px) 340px, (min-width:700px) 33vw, 92vw" alt="${p.alt}" width="640" height="480" loading="lazy" decoding="async"></figure>`:`<div class="media media--card is-placeholder" data-glyph="${p.g}" aria-hidden="true"></div>`}
+        ${cardPic(p.img,CARD_SIZES,0,0,p.g)}
         <div class="pbody"><h3>${p.t}</h3><p>${p.d}</p></div></a>`).join('')}
     </div>
+    <p class="muted center" style="font-size:.78rem;max-width:62ch;margin:1rem auto 0">Images are AI-generated editorial illustrations, not documentary photographs. Any scores or screens shown in them are illustrative.</p>
     <a class="card mt4" href="#lesson-inventions" onclick="go('lesson-inventions');return false" style="display:flex;gap:1rem;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--accent)">
       <span aria-hidden="true" style="flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--accent-wash);display:flex;align-items:center;justify-content:center;font-size:1.7rem">💡</span>
       <span><span class="num" style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)">Beyond the Basics</span>
@@ -584,15 +592,16 @@ function vHome(){
 
   <section class="section band"><div class="wrap">
     <p class="kicker-ink center">Subject library</p>
-    <h2 class="mt1">The seven chapters of the syllabus</h2>
+    <h2 class="mt1">Explore the Seven Study Chapters</h2>
     <div class="grid grid-4 mt4">
       ${CHAPTERS.map((c,i)=>`<div class="card subject">
-        <div class="media is-placeholder" data-glyph="${['⚖','⚑','⛨','⚙','☺','♛','§'][i]||'◈'}" aria-hidden="true"></div>
+        ${cardPic(CHAPTER_IMG[c.slug],CARD_SIZES,0,0,['⚖','⚑','⛨','⚙','☺','♛','§'][i])}
         <div class="sbody"><span class="num">Chapter ${i+1} · ${chapCount(c)} questions</span><h3 style="margin-top:.35rem">${c.title}</h3><p class="muted" style="margin-top:.35rem">${c.desc}</p>
         <div class="row" style="justify-content:flex-start">
           ${LESSONS[c.slug]?`<button class="btn btn-secondary btn-sm" onclick="go('lesson-${c.slug}')">Read the lesson</button>`:''}
           <button class="btn btn-outline btn-sm" onclick="startStudy('${c.slug}')">Practise</button></div></div></div>`).join('')}
     </div>
+    <p class="muted center" style="font-size:.78rem;max-width:62ch;margin:1rem auto 0">Chapter images are AI-generated editorial illustrations. Chapter 2 and Chapter 7 images are being replaced.</p>
     <h3 class="center mt6" style="font-family:var(--font-display);font-size:var(--fs-xl)">Beyond the basics: ten topic lessons</h3>
     <div class="grid grid-3 mt3">
       ${UNITS.map(u=>`<div class="card" style="padding:1.1rem 1.25rem"><span class="kicker-ink">${unitCount(u)} questions</span><h3 style="margin-top:.3rem;font-size:1rem">${u.title.replace(/&/g,'&amp;')}</h3>

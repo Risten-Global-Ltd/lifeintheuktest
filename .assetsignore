@@ -11,3 +11,4 @@ tools
 docs
 node_modules
 *.before-*.html
+design
