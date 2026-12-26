@@ -681,12 +681,15 @@ function vTests(){
   return `<div class="page"><div class="wrap">
     <h1 style="font-size:1.9rem">Practice tests</h1>
     <p class="muted mt1">Each test mirrors the real exam format: 24 multiple-choice questions, 45 minutes, 75% pass mark.</p>
-    <div class="card mt3 lessonpick"><h2>Read a lesson first</h2>
-      <p class="muted">A few minutes of reading makes the practice tests far more useful.</p>
-      <h3 class="lp-label">The seven study chapters</h3>
-      <ul class="lp-grid">${CHAPTERS.map((c,i)=>LESSONS[c.slug]?`<li><button class="lp-tile" onclick="go('lesson-${c.slug}')"><span class="lp-n">${i+1}</span><span class="lp-t">${esc(c.title)}</span></button></li>`:'').join('')}</ul>
-      <h3 class="lp-label">Topic lessons</h3>
-      <ul class="lp-grid">${UNITS.filter(u=>u.lesson&&LESSONS[u.slug]).map(u=>`<li><button class="lp-tile lp-topic" onclick="go('lesson-${u.slug}')"><span class="lp-t">${esc(u.title)}</span></button></li>`).join('')}</ul>
+    <div class="lessonpick">
+      <details class="lp-acc">
+        <summary><span class="lp-st">Read a lesson first</span><span class="lp-sub">The seven study chapters</span></summary>
+        <ul class="lp-grid">${CHAPTERS.map((c,i)=>LESSONS[c.slug]?`<li><button class="lp-tile" onclick="go('lesson-${c.slug}')"><span class="lp-n">${i+1}</span><span class="lp-t">${esc(c.title)}</span></button></li>`:'').join('')}</ul>
+      </details>
+      <details class="lp-acc">
+        <summary><span class="lp-st">Topic lessons</span><span class="lp-sub">${UNITS.filter(u=>u.lesson&&LESSONS[u.slug]).length} topics beyond the basics</span></summary>
+        <ul class="lp-grid">${UNITS.filter(u=>u.lesson&&LESSONS[u.slug]).map(u=>`<li><button class="lp-tile lp-topic" onclick="go('lesson-${u.slug}')"><span class="lp-t">${esc(u.title)}</span></button></li>`).join('')}</ul>
+      </details>
     </div>
     <div class="grid grid-2 mt4">
       ${tests.map(t=>`<div class="card">

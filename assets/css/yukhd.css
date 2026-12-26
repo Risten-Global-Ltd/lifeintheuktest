@@ -417,3 +417,15 @@ footer.foot .disclaim{font-size:.75rem;color:var(--on-deep-3);margin-top:var(--s
 .lp-n{flex:none;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--accent-wash);color:var(--accent-ink);font-size:.8rem;font-weight:700}
 @media(min-width:620px){.lp-grid{grid-template-columns:repeat(2,1fr)}.lessonpick{padding:1.75rem}}
 @media(min-width:1000px){.lp-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Lesson picker as expandable panels */
+.lessonpick{margin-top:1.5rem;padding:0;display:grid;gap:.75rem}
+.lp-acc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.lp-acc summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:.15rem;padding:1rem 3.2rem 1rem 1.25rem;position:relative;min-height:56px;justify-content:center}
+.lp-acc summary::-webkit-details-marker{display:none}
+.lp-acc summary::after{content:"";position:absolute;right:1.35rem;top:50%;width:.6rem;height:.6rem;border-right:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.lp-acc[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.lp-acc summary:hover{background:var(--accent-wash)}
+.lp-st{font-family:var(--font-display);font-size:1.2rem;font-weight:600;color:var(--text)}
+.lp-sub{font-size:.85rem;color:var(--text-2)}
+.lp-acc .lp-grid{padding:.25rem 1.25rem 1.25rem;border-top:1px solid var(--border);padding-top:1rem}
