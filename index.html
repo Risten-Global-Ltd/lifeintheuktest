@@ -608,7 +608,7 @@ function startSet(i){
   const qs = SETS[i].map(n=>Q[n]);
   const secs = 45*60;
   T = {title:(SET_META[i]&&SET_META[i].t)||('Life in the UK Practice Test '+(i+1)), qs, answers:{}, flags:new Set(), idx:0,
-       deadline:Date.now()+secs*1000, done:false, confirm:false, result:null};
+       deadline:Date.now()+secs*1000, done:false, confirm:false, result:null, src:{kind:'set',i}};
   view='run'; navPush('run',false); render(); window.scrollTo(0,0);
   timerId = setInterval(tick,1000);
 }
@@ -616,9 +616,20 @@ function startSet(i){
 function startTest(count, title, pool){
   const qs = shuffle(pool||Q).slice(0,count);
   const secs = Math.round(count/24*45*60);
-  T = {title, qs, answers:{}, flags:new Set(), idx:0, deadline:Date.now()+secs*1000, done:false, confirm:false, result:null};
+  T = {title, qs, answers:{}, flags:new Set(), idx:0, deadline:Date.now()+secs*1000, done:false, confirm:false, result:null, src:{kind:'rand',count,title,pool}};
   view='run'; navPush('run',false); render(); window.scrollTo(0,0);
   timerId = setInterval(tick,1000);
+}
+
+/* Retake the test that was just finished, straight from its results page */
+function retake(){
+  const s=T&&T.src;
+  if(!s){ go('tests'); return; }
+  if(s.kind==='set') startSet(s.i); else startTest(s.count,s.title,s.pool);
+}
+function retakeLabel(){
+  const s=T&&T.src;
+  return (s&&s.kind==='rand'&&!s.pool)?'\u21bb Try a new set of '+s.count+' questions':'\u21bb Retake this test';
 }
 
 function tick(){
@@ -961,6 +972,7 @@ function vResult(){
          above answer review, never adjacent to answer options. -->
     <div class="adslot" data-ad-slot="results-top" aria-hidden="true"></div>
     <div class="row mt3">
+      <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
       <button class="btn btn-outline" onclick="go('tests')">Take another test</button>
       <button class="btn btn-secondary" onclick="go('dashboard')">View progress</button>
     </div>
@@ -979,6 +991,10 @@ function vResult(){
           <p class="why">${esc(q.why)}</p>
           ${LESSONS[q.ch]?`<p class="mt2"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${q.ch}')">Read the lesson: ${esc(chTitle(q.ch))}</button></p>`:''}</div>
         </div>`}).join('')}
+    </div>
+    <div class="row mt4">
+      <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
+      <button class="btn btn-outline" onclick="go('tests')">Take another test</button>
     </div>
   </div></div>`;
 }
