@@ -339,3 +339,49 @@ footer.foot .disclaim{font-size:.75rem;color:var(--on-deep-3);margin-top:var(--s
 .center{text-align:center}
 .mt1{margin-top:.5rem}.mt2{margin-top:1rem}.mt3{margin-top:1.5rem}.mt4{margin-top:2rem}.mt6{margin-top:3rem}
 @media print{header.nav,footer.foot,.consent,.adslot,.theme-toggle{display:none!important}body{background:#fff;color:#000}}
+
+/* ---------- 8. Homepage (Phase 3) ---------- */
+.media.is-placeholder::before{content:attr(data-glyph);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:2.6rem;color:var(--accent-ink);opacity:.55}
+.media.is-placeholder::after{display:none}
+.show-slots .media.is-placeholder::after{display:grid}
+.show-slots .media.is-placeholder::before{display:none}
+.hero-split{display:grid;gap:2.5rem;align-items:center;text-align:left}
+@media(min-width:900px){.hero-split{grid-template-columns:1.02fr 1fr}}
+.hero-split h1,.hero-split p.lede{margin-left:0;margin-right:0}
+.hero-split h1{max-width:14ch}
+.hero-split .hero-cta{justify-content:flex-start}
+.hero .signature{font-family:var(--font-display);font-style:normal;color:var(--deep-accent);font-size:1.05rem;margin-top:1.4rem}
+.hero .media{box-shadow:0 24px 60px rgba(0,0,0,.4);border:1px solid var(--deep-border)}
+.hero{padding:4rem 0 3.5rem}
+.kicker-ink{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.exam-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s-4);max-width:860px;margin:var(--s-5) auto 0}
+.exam-strip div{text-align:center;padding:var(--s-4);border:1px solid var(--border);background:var(--surface);border-radius:var(--radius)}
+.exam-strip dd{font-family:var(--font-display);font-size:2.4rem;font-weight:700;color:var(--accent-ink);line-height:1.1}
+.exam-strip dt{font-size:.8rem;color:var(--text-2);margin-top:.3rem}
+.pathway{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;color:inherit;text-align:left;width:100%}
+.pathway .media{border-radius:0;--ar:4/3}
+.pathway .pbody{padding:1.1rem 1.25rem 1.35rem}
+.pathway h3{margin:0;font-size:1.05rem;display:flex;justify-content:space-between;gap:.5rem}
+.pathway h3::after{content:"→";color:var(--accent-ink);transition:transform .15s}
+.pathway:hover h3::after{transform:translateX(3px)}
+.pathway p{margin-top:.35rem}
+.subject{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.subject .media{border-radius:0;--ar:16/9}
+.subject .sbody{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.subject .sbody .row{margin-top:auto;padding-top:1rem}
+.subject .num{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--s-4);list-style:none;counter-reset:j}
+.journey li{counter-increment:j;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:1.25rem;position:relative}
+.journey li::before{content:counter(j);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--on-ink);font-family:var(--font-display);font-weight:700;margin-bottom:.75rem}
+.journey h3{font-size:1.05rem}
+.journey p{font-size:.85rem;color:var(--text-2);margin-top:.3rem}
+.showcase{display:grid;gap:var(--s-6);align-items:center;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.showcase .covers{display:flex;gap:var(--s-5);justify-content:center;flex-wrap:wrap}
+.showcase .covers img{display:block;border-radius:.35rem;box-shadow:var(--shadow-md);height:auto}
+.split{display:grid;gap:var(--s-6);align-items:center;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.closing{background:var(--deep);color:var(--on-deep);text-align:center;padding:5rem 0}
+.closing h2{color:var(--on-deep);font-size:var(--fs-3xl);max-width:20ch;margin:0 auto}
+.closing .signature{font-family:var(--font-display);color:var(--deep-accent);font-size:1.3rem;margin-top:1rem}
+.has-route #app>.prerender{display:none}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media(min-width:1100px){.grid-4{grid-template-columns:repeat(4,1fr)}}
