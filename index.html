@@ -437,7 +437,7 @@ window.addEventListener('popstate', function(e){
 function startSet(i){
   const qs = SETS[i].map(n=>Q[n]);
   const secs = 45*60;
-  T = {title:(SET_META[i]&&SET_META[i].t)||('Life in the UK Practice Test '+(i+1)), qs, answers:{}, flags:new Set(), idx:0,
+  T = {title:(SET_META[i]&&SET_META[i].t)||('Life in the UK Practice Test '+(i+1)), qs, answers:{}, flags:new Set(), skipped:new Set(), idx:0,
        deadline:Date.now()+secs*1000, done:false, confirm:false, result:null, src:{kind:'set',i}};
   view='run'; navPush('run',false); render(); window.scrollTo(0,0);
   timerId = setInterval(tick,1000);
@@ -446,7 +446,7 @@ function startSet(i){
 function startTest(count, title, pool){
   const qs = shuffle(pool||Q).slice(0,count);
   const secs = Math.round(count/24*45*60);
-  T = {title, qs, answers:{}, flags:new Set(), idx:0, deadline:Date.now()+secs*1000, done:false, confirm:false, result:null, src:{kind:'rand',count,title,pool}};
+  T = {title, qs, answers:{}, flags:new Set(), skipped:new Set(), idx:0, deadline:Date.now()+secs*1000, done:false, confirm:false, result:null, src:{kind:'rand',count,title,pool}};
   view='run'; navPush('run',false); render(); window.scrollTo(0,0);
   timerId = setInterval(tick,1000);
 }
@@ -484,7 +484,13 @@ function tick(){
   if(left===0){ clearInterval(timerId); timerId=null; finish(); }
 }
 
-function pick(letter){ T.answers[T.qs[T.idx].id]=letter; render(); }
+function pick(letter){ const id=T.qs[T.idx].id; T.answers[id]=letter; T.skipped.delete(id); render(); }
+/* Skip is always a deliberate click: it records the question as skipped (still scored as Not answered) and moves on */
+function skipQ(){
+  const id=T.qs[T.idx].id; if(T.answers[id]) return;
+  T.skipped.add(id);
+  if(T.idx===T.qs.length-1){ T.confirm=true; render(); } else nav(T.idx+1);
+}
 function toggleFlag(){ const id=T.qs[T.idx].id; T.flags.has(id)?T.flags.delete(id):T.flags.add(id); render(); }
 function nav(i){ if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); T.idx=Math.max(0,Math.min(T.qs.length-1,i)); render(); window.scrollTo(0,0); }
 
@@ -786,7 +792,7 @@ function vStudyRun(){
 }
 
 function vRun(){
-  const q=T.qs[T.idx], sel=T.answers[q.id], flagged=T.flags.has(q.id);
+  const q=T.qs[T.idx], sel=T.answers[q.id], flagged=T.flags.has(q.id), skippedHere=T.skipped.has(q.id);
   const answered=Object.keys(T.answers).length;
   return `<div class="page"><div class="wrap">
     <div class="runner-head">
@@ -807,21 +813,26 @@ function vRun(){
         </div>
         <div class="runner-foot">
           <button class="btn btn-outline" ${T.idx===0?'disabled':''} onclick="nav(${T.idx-1})">‹ Previous</button>
-          ${T.idx===T.qs.length-1
-            ? `<button class="btn btn-primary" onclick="T.confirm=true;render()">Finish test</button>`
-            : `<button class="btn btn-secondary" onclick="nav(${T.idx+1})">Next ›</button>`}
+          ${(sel||skippedHere)
+            ? (T.idx===T.qs.length-1
+                ? `<button class="btn btn-primary" onclick="T.confirm=true;render()">Finish test</button>`
+                : `<button class="btn btn-secondary" onclick="nav(${T.idx+1})">Next ›</button>`)
+            : `<button class="btn btn-outline" onclick="skipQ()">Skip question${T.idx===T.qs.length-1?' &amp; review':' ›'}</button>`}
         </div>
+        <p class="qhint" role="status" aria-live="polite">${sel?'':skippedHere?'You skipped this question. Choose an answer any time before you submit.':'Choose an answer to continue, or skip this question. Skipped questions count as Not answered.'}</p>
       </div>
       <aside class="navi">
         <h3>Question navigator</h3>
         <div class="qgrid">${T.qs.map((qq,i)=>{
-          const c = i===T.idx?'current':T.flags.has(qq.id)?'flagged':T.answers[qq.id]?'answered':'';
-          return `<button class="${c}" onclick="nav(${i})" aria-label="Question ${i+1}">${i+1}</button>`;
+          const c = i===T.idx?'current':T.flags.has(qq.id)?'flagged':T.answers[qq.id]?'answered':T.skipped.has(qq.id)?'skipped':'';
+          const st=T.answers[qq.id]?', answered':T.skipped.has(qq.id)?', skipped':', not answered';
+          return `<button class="${c}" onclick="nav(${i})" aria-label="Question ${i+1}${st}">${i+1}</button>`;
         }).join('')}</div>
         <div class="legend">
           <span><i class="swatch" style="background:var(--border)"></i>Answered</span>
           <span><i class="swatch" style="background:var(--accent-wash-2);border:1px solid var(--accent)"></i>Flagged</span>
-          <span><i class="swatch" style="background:var(--surface);border:1px solid var(--border-strong)"></i>Unanswered</span>
+          <span><i class="swatch" style="background:var(--surface);border:1px dashed var(--text-2)"></i>Skipped</span>
+          <span><i class="swatch" style="background:var(--surface);border:1px solid var(--border-strong)"></i>Not answered</span>
           <span><i class="swatch" style="background:var(--ink)"></i>Current</span>
         </div>
         <button class="btn btn-outline btn-sm mt3" style="width:100%" onclick="T.confirm=true;render()">Review &amp; submit</button>
@@ -832,7 +843,7 @@ function vRun(){
       <dl>
         <div><dt>Questions answered</dt><dd>${answered}/${T.qs.length}</dd></div>
         <div><dt>Flagged for review</dt><dd style="color:var(--accent-ink)">${T.flags.size}</dd></div>
-        <div><dt>Unanswered</dt><dd style="color:var(--error-ink)">${T.qs.length-answered}</dd></div>
+        <div><dt>Not answered</dt><dd style="color:var(--error-ink)">${T.qs.length-answered}</dd></div>
       </dl>
       <div class="row mt3">
         <button class="btn btn-outline" onclick="T.confirm=false;render()">Keep reviewing</button>
@@ -876,7 +887,7 @@ function vResult(){
       <dl class="breakdown">
         <div><dt>Correct</dt><dd style="color:var(--success-ink)">${r.correct}</dd></div>
         <div><dt>Incorrect</dt><dd style="color:var(--error-ink)">${r.incorrect}</dd></div>
-        <div><dt>Unanswered</dt><dd style="color:var(--text-2)">${r.unanswered}</dd></div>
+        <div><dt>Not answered</dt><dd style="color:var(--text-2)">${r.unanswered}</dd></div>
       </dl>
     </div>
     ${chapterBreakdown()}
