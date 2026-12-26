@@ -1,0 +1,13 @@
+# Files in this repo that must not be served as website assets
+wrangler.jsonc
+.git
+.github
+.gitignore
+README.md
+*.md
+*.json
+*.py
+tools
+docs
+node_modules
+*.before-*.html

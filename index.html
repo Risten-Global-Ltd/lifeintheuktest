@@ -8,7 +8,7 @@
 <meta name="description" content="Free Life in the UK practice tests. 30 realistic mock exams, 24 questions, 45-minute timer, instant results and full answer explanations. No sign-up required.">
 <link rel="canonical" href="https://www.youruklifetest.co.uk/">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#1B2A4A">
+<meta name="theme-color" content="#F8F6F0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YourUKHelpDesk">
 <meta property="og:locale" content="en_GB">
@@ -24,203 +24,18 @@
 <meta name="twitter:description" content="30 free mock tests, 904 practice questions, instant results. No sign-up.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "YourUKHelpDesk Life in the UK Test Practice", "url": "https://www.youruklifetest.co.uk/", "inLanguage": "en-GB", "publisher": {"@type": "Organization", "name": "Risten Global Ltd", "url": "https://www.youruklifetest.co.uk/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "YourUKHelpDesk", "legalName": "Risten Global Ltd", "url": "https://www.youruklifetest.co.uk/", "description": "Independent, free Life in the UK Test revision: practice tests, lessons and study notes. Not affiliated with the Home Office."}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#1B2A4A; --navy-800:#141F38; --navy-600:#28406F; --navy-100:#D5DCEA;
-  --navy-50:#EEF1F7; --navy-400:#5573AB; --navy-300:#8096C0;
-  --gold:#F5A623; --gold-100:#FCE7C1; --gold-50:#FEF6E9; --gold-600:#A8690C;
-  --white:#fff; --success:#1E7A3D; --error:#C0362C;
-  --radius:.75rem;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.2;color:var(--gold-600)}
-/* Bright gold on the dark hero band; gold-600 (darker) elsewhere on white, since
-   the brand gold at full brightness only reaches ~2:1 contrast on white and fails
-   WCAG AA -- gold-600 keeps the golden-yellow identity while staying readable. */
-.hero h1{color:var(--gold)}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* layout */
-.wrap{max-width:1100px;margin:0 auto;padding:0 1rem}
-.narrow{max-width:760px;margin:0 auto;padding:0 1rem}
-
-/* nav */
-header.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--navy-100)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;position:relative}
-.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
-.brand span{color:var(--gold-600)}
-a.brand{text-decoration:none;color:inherit;cursor:pointer}
-.brand .mark{width:26px;height:26px;border-radius:6px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-size:.75rem;font-weight:700}
-.nav-links{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
-.nav-links button,.nav-links a{font-size:.85rem;font-weight:500;color:var(--navy-600);text-decoration:none}
-.nav-links button:hover,.nav-links a:hover{color:var(--gold-600)}
-.navtoggle{display:none;padding:.5rem;border-radius:8px;color:var(--navy);font-size:1.35rem;line-height:1}
-@media(max-width:860px){
-  .navtoggle{display:block}
-  .nav-links{position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--navy-100);
-    flex-direction:column;align-items:stretch;gap:0;padding:.35rem 1rem .75rem;display:none;box-shadow:0 8px 20px rgba(20,31,56,.08)}
-  .nav-links.open{display:flex}
-  .nav-links button,.nav-links a{text-align:left;padding:.85rem .25rem;font-size:1rem;border-bottom:1px solid var(--navy-50)}
-  .nav-links button:last-child,.nav-links a:last-child{border-bottom:none}
-}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:var(--radius);font-weight:600;font-size:.95rem;padding:.7rem 1.35rem;transition:background .15s,border-color .15s}
-.btn-primary{background:var(--gold);color:var(--navy-800)}
-.btn-primary:hover{background:#F7BB51}
-.btn-secondary{background:var(--navy);color:#fff}
-.btn-secondary:hover{background:var(--navy-600)}
-.btn-outline{border:2px solid var(--navy);color:var(--navy);background:transparent}
-.btn-outline:hover{background:var(--navy-50)}
-.btn-outline-light{border:2px solid rgba(255,255,255,.7);color:#fff}
-.btn-outline-light:hover{background:rgba(255,255,255,.12)}
-.btn-lg{padding:.95rem 1.9rem;font-size:1.05rem}
-.btn-sm{padding:.45rem .9rem;font-size:.82rem}
-.btn:disabled{opacity:.45;cursor:default}
-
-/* hero */
-.hero{background:var(--navy);color:#fff;padding:5rem 0}
-.eyebrow{display:inline-block;background:var(--navy-600);color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;margin-bottom:1.25rem}
-.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);max-width:16ch}
-.hero p.lede{margin-top:1.35rem;max-width:46ch;font-size:1.1rem;color:var(--navy-100)}
-.hero{text-align:center}
-.hero h1,.hero p.lede{margin-left:auto;margin-right:auto}
-.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;justify-content:center}
-.hero .stats{margin-left:auto;margin-right:auto;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--navy-600);max-width:560px}
-.stats dt{font-size:.8rem;color:var(--navy-300)}
-.stats dd{font-family:Fraunces,serif;font-size:1.9rem;font-weight:700;color:var(--gold);margin-top:.15rem}
-
-/* cards */
-.section{padding:4rem 0}
-.grid{display:grid;gap:1rem}
-.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.card{border:1px solid var(--navy-100);border-radius:var(--radius);background:#fff;padding:1.5rem;transition:border-color .15s}
-.card.clickable:hover{border-color:var(--gold)}
-.card h3{font-size:1.05rem;margin-top:.75rem}
-.card p{font-size:.88rem;color:var(--navy-400);margin-top:.4rem}
-.icon{width:32px;height:32px;border-radius:8px;background:var(--gold-50);display:grid;place-items:center;font-size:1rem}
-.section h2{font-size:1.8rem;text-align:center}
-.band{background:var(--navy-50)}
-
-/* test runner */
-.runner-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--navy-100)}
-.runner-head h2{font-size:1.15rem}
-.runner-head .sub{font-size:.82rem;color:var(--navy-400)}
-.timer{display:flex;align-items:center;gap:.45rem;font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem;padding:.4rem .8rem;border-radius:var(--radius);border:1px solid var(--navy-100);background:var(--navy-50);color:var(--navy)}
-.timer.warn{border-color:var(--gold);background:var(--gold-50);color:var(--gold-600)}
-.timer.crit{border-color:var(--error);background:#FDF0EF;color:var(--error)}
-.runner-body{display:grid;grid-template-columns:1fr 230px;gap:2rem;margin-top:1.5rem;align-items:start}
-@media(max-width:860px){.runner-body{grid-template-columns:1fr}}
-.qcard{border:1px solid var(--navy-100);border-radius:var(--radius);padding:1.5rem}
-.qtop{display:flex;justify-content:space-between;gap:.85rem;align-items:stretch;margin-bottom:1.25rem}@media(max-width:620px){.qtop{flex-direction:column}.qtop .flagbtn{align-self:flex-start}}
-.qtext{font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;line-height:1.45;color:var(--gold);background:var(--navy);border-left:5px solid var(--gold);border-radius:.55rem;padding:1.1rem 1.25rem;flex:1}
-.flagbtn{flex-shrink:0;display:flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:600;border:1px solid var(--navy-100);border-radius:var(--radius);padding:.4rem .7rem;color:var(--navy-600)}
-.flagbtn:hover{background:var(--gold-50);color:var(--gold-600)}
-.flagbtn.on{background:var(--gold-50);border-color:var(--gold);color:var(--gold-600)}
-
-/* answers */
-.answers{display:flex;flex-direction:column;gap:.7rem}
-.ans{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;border:2px solid var(--navy-100);border-radius:var(--radius);padding:1rem 1.15rem;transition:border-color .15s,background .15s}
-/* Border-only hover: nav() scrolls to top on every click, so a stationary cursor often lands on a different answer after the page jumps. A filled hover would look like a pre-selected answer -- this was the reported bug. Border-only can never be confused with the solid navy .sel state. */
-.ans:hover:not(:disabled){border-color:var(--gold)}
-.ans .letter{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:2px solid var(--navy-300);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;color:var(--navy-400)}
-.ans .txt{flex:1;font-size:.95rem}
-.ans.sel{border-color:var(--navy);background:var(--navy-50)}
-.ans.sel .letter{background:var(--navy);border-color:var(--navy);color:#fff}
-.ans.correct{border-color:var(--success);background:#EFF7F1}
-.ans.wrong{border-color:var(--error);background:#FDF0EF}
-.ans.dim{opacity:.55}
-.ans:disabled{cursor:default}
-.badge-ico{flex-shrink:0;font-weight:700;font-size:1rem}
-.badge-ico.ok{color:var(--success)}
-.badge-ico.no{color:var(--error)}
-
-/* nav grid */
-.navi h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--navy-400);font-family:Inter,sans-serif;font-weight:700;margin-bottom:.75rem}
-.qgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
-.qgrid button{height:38px;border-radius:8px;font-size:.82rem;font-weight:600;border:1px solid var(--navy-100);background:#fff;color:var(--navy-300)}
-.qgrid button.answered{background:var(--navy-100);color:var(--navy);border-color:var(--navy-100)}
-.qgrid button.flagged{background:var(--gold-100);color:var(--gold-600);border:2px solid var(--gold)}
-.qgrid button.current{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
-.legend{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem;font-size:.72rem;color:var(--navy-400)}
-.legend span{display:flex;align-items:center;gap:.35rem}
-.swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
-
-.runner-foot{display:flex;justify-content:space-between;gap:.75rem;margin-top:1.5rem}
-
-/* results */
-.result{border:1px solid var(--navy-100);border-radius:var(--radius);padding:2.5rem 1.5rem;text-align:center}
-.result .kicker{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-400)}
-.result .score{font-family:Fraunces,serif;font-size:3.2rem;font-weight:700;margin-top:.4rem}
-.result .pct{font-size:1.1rem;color:var(--navy-400)}
-.verdict{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.45rem 1.2rem;border-radius:999px;font-weight:700;font-size:.9rem}
-.verdict.pass{background:#DFF1E5;color:var(--success)}
-.verdict.fail{background:var(--navy-50);color:var(--navy)}
-.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:400px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--navy-100)}
-.breakdown dt{font-size:.78rem;color:var(--navy-400)}
-.breakdown dd{font-family:Fraunces,serif;font-size:1.4rem;font-weight:700;margin-top:.15rem}
-.explain{background:var(--navy-50);border-radius:var(--radius);padding:1rem;margin-top:1rem;font-size:.88rem}
-.explain .meta{color:var(--navy-400)}
-.explain .why{margin-top:.5rem;color:var(--navy-600)}
-.note{background:var(--gold-50);border:1px solid var(--gold-100);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-top:1.5rem;font-size:.9rem}
-
-/* misc */
-/* Reserved ad containers. Kept empty until a network is configured and
-   consent is given; min-height reserves space so inserting an ad later
-   doesn't cause layout shift (protects Core Web Vitals / CLS). Deliberately
-   absent from the test-taking screen. */
-.adslot{display:none;min-height:90px;margin:2rem 0;border-radius:var(--radius);background:var(--navy-50);
-  align-items:center;justify-content:center}
-html[data-ads="on"] .adslot{display:flex}
-html[data-ads="on"] .adslot:empty::after{content:"Advertisement";font-size:.7rem;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--navy-300)}
-.consent{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--navy-800);color:#fff;
-  padding:1rem 1.25rem;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
-.consent-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
-.consent p{font-size:.85rem;color:var(--navy-100);max-width:62ch}
-.consent a{color:var(--gold);text-decoration:underline}
-.consent .btns{display:flex;gap:.6rem;flex-wrap:wrap}
-.center{text-align:center}
-.mt1{margin-top:.5rem}.mt2{margin-top:1rem}.mt3{margin-top:1.5rem}.mt4{margin-top:2rem}.mt6{margin-top:3rem}
-.muted{color:var(--navy-400);font-size:.9rem}
-.row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
-.page{padding:3rem 0}
-.chapter-row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.chapter-row .num{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600)}
-.count{font-size:.85rem;font-weight:600;color:var(--navy-300);flex-shrink:0}
-.bar{height:8px;background:var(--navy-100);border-radius:999px;overflow:hidden;margin-top:.35rem}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--gold)}
-.pill{font-size:.7rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;background:var(--navy-50);color:var(--navy-600)}
-
-/* modal */
-.overlay{position:fixed;inset:0;background:rgba(13,21,38,.6);display:grid;place-items:center;padding:1rem;z-index:60}
-.modal{background:#fff;border-radius:var(--radius);padding:1.75rem;max-width:400px;width:100%}
-.modal h3{font-size:1.25rem}
-.modal dl{margin-top:1rem;font-size:.9rem}
-.modal dl div{display:flex;justify-content:space-between;padding:.3rem 0}
-.modal dt{color:var(--navy-400)}
-.modal dd{font-weight:600}
-
-footer.foot{background:var(--navy-800);color:var(--navy-100);padding:3rem 0;margin-top:4rem}
-footer.foot .disclaim{font-size:.75rem;color:var(--navy-300);margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--navy-600)}
-</style>
+<script>(function(){try{var k='yukhd.theme.v1',p=localStorage.getItem(k),e=document.documentElement,d=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);e.setAttribute('data-theme',d?'dark':'light');e.setAttribute('data-theme-pref',p==='dark'||p==='light'?p:'system');e.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0B1830':'#F8F6F0')}catch(x){}})()</script>
+<link rel="preload" href="/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/PlayfairDisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/yukhd.css">
 </head>
 <body>
 
+<a class="skip-link" href="#app">Skip to main content</a>
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="/" aria-label="YourUKHelpDesk home" onclick="go('home');return false"><span class="mark">UK</span>YourUK<span>HelpDesk</span></a>
-    <button class="navtoggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks" onclick="toggleNav()">☰</button>
-    <nav class="nav-links" id="navlinks">
+    <a class="brand" href="/" onclick="go('home');return false"><span class="mark" aria-hidden="true">UK</span><span class="lockup"><span class="wordmark">Your UK Life Test</span><span class="descriptor">Study Centre</span></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="Main">
       <button onclick="go('home')">Home</button>
       <button onclick="go('study')">Study Centre</button>
       <button onclick="go('tests')">Practice Tests</button>
@@ -229,56 +44,52 @@ footer.foot .disclaim{font-size:.75rem;color:var(--navy-300);margin-top:1.5rem;p
       <a href="/faq">FAQ</a>
       <button onclick="go('dashboard')">My Progress</button>
     </nav>
+    <div class="nav-tools">
+      <div class="theme-toggle" role="group" aria-label="Appearance">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light appearance" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-theme-set="system" aria-pressed="true" aria-label="Match my device" title="System"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark appearance" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <button class="navtoggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks" onclick="toggleNav()">☰</button>
+    </div>
   </div>
 </header>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 
-<footer class="foot">
+<footer class="foot on-deep">
   <div class="wrap">
-    <div class="brand" style="color:#fff">YourUK<span style="color:var(--gold)">HelpDesk</span></div>
-    <p class="mt1" style="font-size:.85rem;color:var(--navy-300)">Everything they forgot to tell you about UK life.</p>
-    <p class="mt3" style="font-size:.82rem">
-      <a href="/test-guide" style="color:var(--gold)">Test Guide</a> &nbsp;·&nbsp;
-      <a href="/faq" style="color:var(--gold)">FAQ</a> &nbsp;·&nbsp;
-      <a href="/what-the-test-covers" style="color:var(--gold)">What the Test Covers</a> &nbsp;·&nbsp;
-      <a href="/mock-test" style="color:var(--gold)">Mock Test</a> &nbsp;·&nbsp;
-      <a href="/study-guide" style="color:var(--gold)">Study Guide</a> &nbsp;·&nbsp;
-      <a href="/history-questions" style="color:var(--gold)">History Questions</a> &nbsp;·&nbsp;
-      <a href="/government-questions" style="color:var(--gold)">Government Questions</a> &nbsp;·&nbsp;
-      <a href="/questions-and-answers" style="color:var(--gold)">Questions &amp; Answers</a> &nbsp;·&nbsp;
-      <a href="/test-revision" style="color:var(--gold)">Test Revision</a> &nbsp;·&nbsp;
-      <a href="/book" style="color:var(--gold)">The Book</a>
-    </p>
-    <p class="mt2" style="font-size:.82rem;color:var(--navy-300)">Study notes by chapter:
-      <a href="/study-values-and-principles" style="color:var(--navy-300)">The Values and Principles of the UK</a> &nbsp;·&nbsp;
-      <a href="/study-what-is-the-uk" style="color:var(--navy-300)">What is the UK?</a> &nbsp;·&nbsp;
-      <a href="/study-early-britain" style="color:var(--navy-300)">Early Britain to the Stuarts</a> &nbsp;·&nbsp;
-      <a href="/study-empire-to-modern-britain" style="color:var(--navy-300)">The Empire to Modern Britain</a> &nbsp;·&nbsp;
-      <a href="/study-modern-thriving-society" style="color:var(--navy-300)">A Modern, Thriving Society</a> &nbsp;·&nbsp;
-      <a href="/study-government-and-democracy" style="color:var(--navy-300)">Government and Democracy</a> &nbsp;·&nbsp;
-      <a href="/study-law-and-your-role" style="color:var(--navy-300)">The Law and Your Role</a>
-    </p>
-    <p class="mt2" style="font-size:.82rem;color:var(--navy-300)">Topic lessons:
-      <a href="/lesson-inventions" style="color:var(--navy-300)">British Inventions &amp; Innovations</a> &nbsp;·&nbsp;
-      <a href="/lesson-fournations" style="color:var(--navy-300)">The Four Nations</a> &nbsp;·&nbsp;
-      <a href="/lesson-culture" style="color:var(--navy-300)">Writers, Artists &amp; Musicians</a> &nbsp;·&nbsp;
-      <a href="/lesson-sport" style="color:var(--navy-300)">Sport &amp; Olympics</a> &nbsp;·&nbsp;
-      <a href="/lesson-newcomers" style="color:var(--navy-300)">Newcomers, Empire &amp; Commonwealth</a> &nbsp;·&nbsp;
-      <a href="/lesson-battles" style="color:var(--navy-300)">Wars &amp; Battles</a> &nbsp;·&nbsp;
-      <a href="/lesson-traditions" style="color:var(--navy-300)">Traditions, Faith &amp; Festivals</a> &nbsp;·&nbsp;
-      <a href="/lesson-government" style="color:var(--navy-300)">The Monarchy, Parliament &amp; Voting</a> &nbsp;·&nbsp;
-      <a href="/lesson-lawrights" style="color:var(--navy-300)">Law, Courts, Police &amp; Your Rights</a> &nbsp;·&nbsp;
-      <a href="/lesson-services" style="color:var(--navy-300)">Public Services, Work &amp; Everyday Life</a>
-    </p>
-    <p class="mt2" style="font-size:.82rem">
-      <a href="/contact" style="color:var(--navy-300);text-decoration:underline">About &amp; Contact</a> &nbsp;·&nbsp;
-      <a href="/editorial-policy" style="color:var(--navy-300);text-decoration:underline">Editorial Policy</a> &nbsp;·&nbsp;
-      <a href="/privacy-policy" style="color:var(--navy-300);text-decoration:underline">Privacy Policy</a> &nbsp;·&nbsp;
-      <button onclick="go('cookies')" style="color:var(--navy-300);text-decoration:underline">Cookies</button> &nbsp;·&nbsp;
-      <button onclick="go('terms')" style="color:var(--navy-300);text-decoration:underline">Terms</button>
-    </p>
-    <p class="disclaim">YourUKHelpDesk is an independent revision resource produced by Risten Global Ltd. It is not affiliated with, endorsed by, or connected to the UK Home Office or any government body, and these practice questions are not the official Life in the UK Test.</p>
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" onclick="go('home');return false"><span class="mark" aria-hidden="true">UK</span><span class="lockup"><span class="wordmark">Your UK Life Test</span><span class="descriptor">Study Centre</span></span></a>
+        <p class="slogan">Learn Today. Belong Tomorrow.</p>
+        <p style="font-size:.85rem;margin-top:.75rem;max-width:34ch">Free, independent Life in the UK Test preparation. No account. No paywall.</p>
+      </div>
+      <nav aria-label="Practise and revise">
+        <h4>Practise</h4>
+        <ul><li><a href="/mock-test">Mock Test</a></li><li><a href="/test-revision">Test Revision</a></li><li><a href="/questions-and-answers">Questions &amp; Answers</a></li><li><a href="/history-questions">History Questions</a></li><li><a href="/government-questions">Government Questions</a></li></ul>
+      </nav>
+      <nav aria-label="Learn">
+        <h4>Learn</h4>
+        <ul><li><a href="/study-guide">Study Guide</a></li><li><a href="/test-guide">Test Guide</a></li><li><a href="/what-the-test-covers">What the Test Covers</a></li><li><a href="/faq">FAQ</a></li><li><a href="/book">The Book</a></li></ul>
+      </nav>
+      <nav aria-label="Study notes by chapter">
+        <h4>Study notes by chapter</h4>
+        <ul><li><a href="/study-values-and-principles">The Values and Principles of the UK</a></li><li><a href="/study-what-is-the-uk">What is the UK?</a></li><li><a href="/study-early-britain">Early Britain to the Stuarts</a></li><li><a href="/study-empire-to-modern-britain">The Empire to Modern Britain</a></li><li><a href="/study-modern-thriving-society">A Modern, Thriving Society</a></li><li><a href="/study-government-and-democracy">Government and Democracy</a></li><li><a href="/study-law-and-your-role">The Law and Your Role</a></li></ul>
+      </nav>
+    </div>
+    <nav aria-label="Topic lessons" style="margin-top:2rem">
+      <h4 style="font-family:var(--font-body);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-deep-3);margin-bottom:.75rem">Topic lessons</h4>
+      <ul style="display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;list-style:none;font-size:.85rem"><li><a href="/lesson-inventions" style="color:var(--on-deep)">British Inventions &amp; Innovations</a></li><li><a href="/lesson-fournations" style="color:var(--on-deep)">The Four Nations</a></li><li><a href="/lesson-culture" style="color:var(--on-deep)">Writers, Artists &amp; Musicians</a></li><li><a href="/lesson-sport" style="color:var(--on-deep)">Sport &amp; Olympics</a></li><li><a href="/lesson-newcomers" style="color:var(--on-deep)">Newcomers, Empire &amp; Commonwealth</a></li><li><a href="/lesson-battles" style="color:var(--on-deep)">Wars &amp; Battles</a></li><li><a href="/lesson-traditions" style="color:var(--on-deep)">Traditions, Faith &amp; Festivals</a></li><li><a href="/lesson-government" style="color:var(--on-deep)">The Monarchy, Parliament &amp; Voting</a></li><li><a href="/lesson-lawrights" style="color:var(--on-deep)">Law, Courts, Police &amp; Your Rights</a></li><li><a href="/lesson-services" style="color:var(--on-deep)">Public Services, Work &amp; Everyday Life</a></li></ul>
+    </nav>
+    <nav class="legal" aria-label="Legal and information">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/#cookies" onclick="go('cookies');return false">Cookie Policy</a>
+      <a href="/terms">Terms and Conditions</a>
+      <a href="/editorial-policy">Editorial Policy</a>
+      <a href="/contact">About &amp; Contact</a>
+    </nav>
+    <p class="disclaim">Your UK Life Test is an independent revision resource produced by Risten Global Ltd. It is not affiliated with, endorsed by, or connected to the UK Home Office or any government body, and these practice questions are not the official Life in the UK Test.</p>
   </div>
 </footer>
 
@@ -325,35 +136,35 @@ function vLesson(slug){
   const L = LESSONS[slug];
   if(!L) { go('study'); return ''; }
   return `<div class="page"><div class="narrow">
-    <p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600)">Study Centre &middot; Lesson</p>
+    <p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)">Study Centre &middot; Lesson</p>
     <h1 style="font-size:1.9rem" class="mt1">${esc(L.title)}</h1>
     <p class="muted mt2" style="font-size:1.02rem">${esc(L.intro)}</p>
     ${L.img ? `<figure class="mt3" style="margin-left:0;margin-right:0"><img src="/img-${L.img}.jpg" alt="${esc(L.alt)}" width="1280" height="720" loading="lazy" style="width:100%;height:auto;border-radius:.6rem;display:block"></figure>` : ''}
 
     ${L.sections.map(sec => `
       <h2 style="font-size:1.25rem" class="mt4">${esc(sec.h)}</h2>
-      ${sec.p.map(p => `<p class="mt2" style="line-height:1.65">${esc(p)}</p>`).join('')}
-      ${sec.bullets ? `<ul class="mt2" style="padding-left:1.2rem;line-height:1.65">${sec.bullets.map(b => `<li class="mt1">${bx(b)}</li>`).join('')}</ul>` : ''}
+      ${sec.p.map(p => `<p class="mt2 prose">${esc(p)}</p>`).join('')}
+      ${sec.bullets ? `<ul class="mt2 prose" style="padding-left:1.2rem">${sec.bullets.map(b => `<li class="mt1">${bx(b)}</li>`).join('')}</ul>` : ''}
     `).join('')}
 
     ${L.keyTerms ? `<h2 style="font-size:1.25rem" class="mt4">Key terms</h2>
     <div class="grid mt2">
       ${L.keyTerms.map(([term,def]) => `<div class="card" style="padding:1rem 1.25rem">
-        <p style="font-weight:700;color:var(--navy)">${esc(term)}</p>
+        <p style="font-weight:700;color:var(--text)">${esc(term)}</p>
         <p class="muted mt1" style="font-size:.9rem">${esc(def)}</p>
       </div>`).join('')}
     </div>` : ''}
 
     ${L.confusions ? `<h2 style="font-size:1.25rem" class="mt4">Easy to confuse</h2>
     ${L.confusions.map(([title,body]) => `<div class="explain mt2">
-      <p style="font-weight:700;color:var(--navy)">${esc(title)}</p>
+      <p style="font-weight:700;color:var(--text)">${esc(title)}</p>
       <p class="why mt1">${esc(body)}</p>
     </div>`).join('')}` : ''}
 
     ${L.traps ? `<h2 style="font-size:1.25rem" class="mt4">Exam traps: false or true?</h2>
     <div style="overflow-x:auto" class="mt2"><table style="width:100%;border-collapse:collapse;font-size:.92rem">
-      <tr><th style="text-align:left;padding:.55rem .7rem;background:var(--navy);color:#fff">Tempting answer</th><th style="text-align:left;padding:.55rem .7rem;background:var(--navy);color:#fff">The truth</th></tr>
-      ${L.traps.map(([a,b]) => `<tr><td style="padding:.55rem .7rem;border-bottom:1px solid var(--navy-100)">${esc(a)}</td><td style="padding:.55rem .7rem;border-bottom:1px solid var(--navy-100);font-weight:600">${esc(b)}</td></tr>`).join('')}
+      <tr><th style="text-align:left;padding:.55rem .7rem;background:var(--ink);color:var(--on-ink)">Tempting answer</th><th style="text-align:left;padding:.55rem .7rem;background:var(--ink);color:var(--on-ink)">The truth</th></tr>
+      ${L.traps.map(([a,b]) => `<tr><td style="padding:.55rem .7rem;border-bottom:1px solid var(--border)">${esc(a)}</td><td style="padding:.55rem .7rem;border-bottom:1px solid var(--border);font-weight:600">${esc(b)}</td></tr>`).join('')}
     </table></div>` : ''}
 
     ${L.anchors ? `<h2 style="font-size:1.25rem" class="mt4">Memory anchors</h2>
@@ -361,8 +172,8 @@ function vLesson(slug){
 
     ${L.cheat ? `<h2 style="font-size:1.25rem" class="mt4">Cheat sheet</h2>
     <div style="overflow-x:auto" class="mt2"><table style="width:100%;border-collapse:collapse;font-size:.92rem">
-      <tr>${L.cheat.head.map(h => `<th style="text-align:left;padding:.55rem .7rem;background:var(--navy-50);border-bottom:2px solid var(--gold)">${esc(h)}</th>`).join('')}</tr>
-      ${L.cheat.rows.map(r => `<tr>${r.map(c => `<td style="padding:.55rem .7rem;border-bottom:1px solid var(--navy-100)">${esc(c)}</td>`).join('')}</tr>`).join('')}
+      <tr>${L.cheat.head.map(h => `<th style="text-align:left;padding:.55rem .7rem;background:var(--surface-2);border-bottom:2px solid var(--accent)">${esc(h)}</th>`).join('')}</tr>
+      ${L.cheat.rows.map(r => `<tr>${r.map(c => `<td style="padding:.55rem .7rem;border-bottom:1px solid var(--border)">${esc(c)}</td>`).join('')}</tr>`).join('')}
     </table></div>` : ''}
 
     <div class="note mt4">
@@ -371,13 +182,13 @@ function vLesson(slug){
     </div>
 
     <div class="adslot" data-ad-slot="lesson-bottom" aria-hidden="true"></div>
-    ${slug==='inventions'?`<div class="card mt4" style="border:2px solid var(--gold)"><h2 style="font-size:1.2rem">Test your knowledge</h2>
+    ${slug==='inventions'?`<div class="card mt4" style="border:2px solid var(--accent)"><h2 style="font-size:1.2rem">Test your knowledge</h2>
       <p class="muted mt1" style="font-size:.9rem">Check what stuck: a 24-question timed mock on British inventions, or untimed practice with explanations.</p>
       <div class="row mt3" style="justify-content:flex-start">
         ${SETS.map((s,i)=>i).filter(i=>SET_META[i]&&/Inventions/.test(SET_META[i].t)).map(i=>`<button class="btn btn-primary btn-sm" onclick="startSet(${i})">${esc(SET_META[i].t.replace('Beyond the Basics Mock: ',''))} (24 Qs)</button>`).join('')}
         <button class="btn btn-outline btn-sm" onclick="startStudy('inventions')">Untimed practice</button>
       </div></div>`:''}
-    ${slug!=='inventions'&&UNITS.some(u=>u.slug===slug)?`<div class="card mt4" style="border:2px solid var(--gold)"><h2 style="font-size:1.2rem">Test your knowledge</h2>
+    ${slug!=='inventions'&&UNITS.some(u=>u.slug===slug)?`<div class="card mt4" style="border:2px solid var(--accent)"><h2 style="font-size:1.2rem">Test your knowledge</h2>
       <p class="muted mt1" style="font-size:.9rem">Check what stuck with untimed practice questions on this topic, with an explanation after every answer.</p>
       <div class="row mt3" style="justify-content:flex-start"><button class="btn btn-primary btn-sm" onclick="startStudy('${slug}')">Start practice questions</button></div></div>`:''}
     <div class="row mt4">
@@ -389,12 +200,12 @@ function vLesson(slug){
 
 function vKnowledgePeople(){
   return `<div class="page"><div class="wrap">
-    <p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600)">Knowledge Bank</p>
+    <p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)">Knowledge Bank</p>
     <h1 style="font-size:1.9rem" class="mt1">People You Should Know</h1>
     <p class="muted mt2" style="max-width:60ch">Historical and civic figures who come up repeatedly in Life in the UK preparation, with the fact that actually matters for the test, not a full biography.</p>
     <div class="grid grid-2 mt4">
       ${PEOPLE.map(p => `<div class="card" style="padding:1.4rem">
-        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-600)">${esc(p.period)}</p>
+        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)">${esc(p.period)}</p>
         <h3 style="font-size:1.15rem;margin-top:.3rem">${esc(p.name)}</h3>
         <p class="muted mt1" style="font-size:.85rem">${esc(p.who)}</p>
         <p class="mt2" style="font-size:.9rem"><strong>Why they matter:</strong> ${esc(p.why)}</p>
@@ -478,18 +289,18 @@ function dailyShare(){
 function dailyCard(){
   const t=todayStr(), q=questionOfDay(), rec=dailyMem.days[t], st=dailyStreak();
   const yq=qodAt(-1), yrec=dailyMem.days[dayShift(t,-1)];
-  const head=`<div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center"><p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600)">Question of the Day &middot; ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p>
-    <p style="font-size:.82rem;font-weight:700;color:var(--navy)" aria-live="polite">${st>0?'\uD83D\uDD25 '+st+'-day streak':'Start your streak today'}</p></div>`;
+  const head=`<div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center"><p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)">Question of the Day &middot; ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p>
+    <p style="font-size:.82rem;font-weight:700;color:var(--text)" aria-live="polite">${st>0?'\uD83D\uDD25 '+st+'-day streak':'Start your streak today'}</p></div>`;
   const opts=optsOf(q).map(l=>{
     let cls='',mark='';
     if(rec){ if(l===q.correct){cls='correct';mark=' \u2713';} else if(l===rec.pick){cls='wrong';mark=' \u2715';} }
     return `<button class="ans ${cls}" ${rec?'disabled':''} onclick="dailyAnswer('${l}')"><span class="letter">${l}</span><span class="txt">${esc(q[l])}${mark}</span></button>`;
   }).join('');
-  const after=rec?`<div class="explain mt3"><p style="font-weight:700;color:${rec.ok?'var(--success)':'var(--error)'}">${rec.ok?'Correct. Well done.':'Not quite. The answer is '+q.correct+'.'}</p><p class="why mt1">${esc(q.why)}</p>
+  const after=rec?`<div class="explain mt3"><p style="font-weight:700;color:${rec.ok?'var(--success-ink)':'var(--error-ink)'}">${rec.ok?'Correct. Well done.':'Not quite. The answer is '+q.correct+'.'}</p><p class="why mt1">${esc(q.why)}</p>
     <div class="row mt3" style="justify-content:flex-start"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${q.ch}')">Read the lesson</button><button class="btn btn-primary btn-sm" onclick="startStudy('${q.ch}')">Practise ${esc(chTitle(q.ch))}</button><button class="btn btn-outline btn-sm" onclick="go('tests')">Take a practice test</button><button class="btn btn-outline btn-sm" id="dailyshare" onclick="dailyShare()">Share today's question</button></div>
     <p class="muted mt3" style="font-size:.85rem">Come back tomorrow for a new question and to keep your streak going.${dailyMem.best>1?' Best streak: '+dailyMem.best+' days.':''}</p></div>`:'';
-  const yday=`<details class="mt3"><summary style="cursor:pointer;font-size:.85rem;color:var(--navy-600)">Yesterday's question and answer</summary><p class="mt2" style="font-size:.9rem"><strong>${esc(yq.text)}</strong></p><p class="mt1" style="font-size:.88rem">Answer: ${yq.correct}. ${esc(yq[yq.correct])}${yrec?(yrec.ok?' (you got it right)':' (you missed it)'):''}</p><p class="muted mt1" style="font-size:.85rem">${esc(yq.why)}</p></details>`;
-  return `<div class="card dailycard" id="daily" style="border:2px solid var(--gold)">${head}<p class="q mt2" style="font-size:1.1rem;font-weight:600">${esc(q.text)}</p><div class="answers mt3">${opts}</div>${after}${yday}</div>`;
+  const yday=`<details class="mt3"><summary style="cursor:pointer;font-size:.85rem;color:var(--text-2)">Yesterday's question and answer</summary><p class="mt2" style="font-size:.9rem"><strong>${esc(yq.text)}</strong></p><p class="mt1" style="font-size:.88rem">Answer: ${yq.correct}. ${esc(yq[yq.correct])}${yrec?(yrec.ok?' (you got it right)':' (you missed it)'):''}</p><p class="muted mt1" style="font-size:.85rem">${esc(yq.why)}</p></details>`;
+  return `<div class="card dailycard" id="daily" style="border:2px solid var(--accent)">${head}<p class="q mt2" style="font-size:1.1rem;font-weight:600">${esc(q.text)}</p><div class="answers mt3">${opts}</div>${after}${yday}</div>`;
 }
 function vDaily(){ return `<div class="page"><div class="narrow">${dailyCard()}<div class="adslot" data-ad-slot="daily-below" aria-hidden="true"></div><p class="muted center mt3" style="font-size:.88rem">A new question every day, free, no sign-up. Your streak is saved only in this browser.</p></div></div>`; }
 function personOfDay(){ return PEOPLE[dayIndex(PEOPLE.length)]; }
@@ -692,7 +503,7 @@ function vHome(){
   const qod = questionOfDay();
   const pod = personOfDay();
   return `
-  ${(dailyMem.days[todayStr()]||dailyMem.bannerOff===todayStr())?'':`<div id="dailybanner" style="background:var(--gold-50);border-bottom:1px solid var(--gold-100)"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.55rem;padding-bottom:.55rem;font-size:.88rem"><span>Today's question is ready. Answer it below to start your streak.</span><button class="btn btn-outline btn-sm" onclick="dailyDismiss()" aria-label="Dismiss">Dismiss</button></div></div>`}
+  ${(dailyMem.days[todayStr()]||dailyMem.bannerOff===todayStr())?'':`<div id="dailybanner" style="background:var(--accent-wash);border-bottom:1px solid var(--accent-wash-2)"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.55rem;padding-bottom:.55rem;font-size:.88rem"><span>Today's question is ready. Answer it below to start your streak.</span><button class="btn btn-outline btn-sm" onclick="dailyDismiss()" aria-label="Dismiss">Dismiss</button></div></div>`}
   <section class="hero"><div class="wrap">
     <span class="eyebrow">Free · Independent preparation resource · No official affiliation</span>
     <h1>Learn it. Practise it. Remember it. Be ready.</h1>
@@ -723,9 +534,9 @@ function vHome(){
          ['✓','Honest results','Full breakdown of correct, incorrect and unanswered — reviewed question by question.']
         ].map(f=>`<div class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}
     </div>
-    <a class="card mt4" href="#lesson-inventions" onclick="go('lesson-inventions');return false" style="display:flex;gap:1rem;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--gold)">
-      <span aria-hidden="true" style="flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gold-50);display:flex;align-items:center;justify-content:center;font-size:1.7rem">💡</span>
-      <span><span class="num" style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600)">Beyond the Basics</span>
+    <a class="card mt4" href="#lesson-inventions" onclick="go('lesson-inventions');return false" style="display:flex;gap:1rem;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--accent)">
+      <span aria-hidden="true" style="flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--accent-wash);display:flex;align-items:center;justify-content:center;font-size:1.7rem">💡</span>
+      <span><span class="num" style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)">Beyond the Basics</span>
       <strong style="font-size:1.05rem">British inventions and discoveries: the full list</strong>
       <span class="muted" style="display:block;font-size:.88rem;margin-top:.2rem">From Baird and Watson-Watt to penicillin, DNA and the web. Read the list, then test your knowledge with a themed mock at the bottom.</span></span>
     </a>
@@ -749,9 +560,9 @@ function vHome(){
   <section class="section band"><div class="wrap">
     <h2>Today's practice</h2>
     <div class="grid grid-2 mt4">
-      <div class="card" style="display:flex;flex-direction:column;justify-content:center"><p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-600)">Daily habit</p><p class="mt1" style="font-size:.95rem">Answer today's question at the top of this page and keep your streak going.</p><button class="btn btn-outline btn-sm mt3" onclick="go('daily')">Open today's question</button></div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center"><p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)">Daily habit</p><p class="mt1" style="font-size:.95rem">Answer today's question at the top of this page and keep your streak going.</p><button class="btn btn-outline btn-sm mt3" onclick="go('daily')">Open today's question</button></div>
       <div class="card">
-        <p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-600)">Person You Should Know</p>
+        <p class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)">Person You Should Know</p>
         <h3 class="mt1">${esc(pod.name)}</h3>
         <p class="muted mt1" style="font-size:.9rem">${esc(pod.why)}</p>
         <button class="btn btn-outline btn-sm mt3" onclick="go('people')">See the full Knowledge Bank</button>
@@ -861,14 +672,14 @@ function vStudyRun(){
   }
   const q=S.qs[S.idx];
   return `<div class="page"><div class="narrow">
-    <div class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600)">Study mode · Untimed</div>
+    <div class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)">Study mode · Untimed</div>
     <h1 style="font-size:1.5rem" class="mt1">${chTitle(S.slug)}</h1>
     ${LESSONS[S.slug]?`<p class="mt1"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${S.slug}')">Read the lesson</button></p>`:''}
     <div style="display:flex;justify-content:space-between" class="muted mt3">
       <span>Question ${S.idx+1} of ${S.qs.length}</span><span>${S.right}/${S.seen} correct so far</span>
     </div>
     <div class="qcard mt2">
-      ${q.bg?'<p class="muted" style="font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-600)">Background &middot; not tested in the official exam</p>':''}
+      ${q.bg?'<p class="muted" style="font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)">Background &middot; not tested in the official exam</p>':''}
       <p class="qtext">${esc(q.text)}</p>
       <div class="answers mt3">${optsOf(q).map(l=>{
         let cls='ans';
@@ -878,7 +689,7 @@ function vStudyRun(){
           ${S.sel&&l===q.correct?'<span class="badge-ico ok">✓</span>':''}
           ${S.sel&&l===S.sel&&l!==q.correct?'<span class="badge-ico no">✕</span>':''}
         </button>`}).join('')}</div>
-      ${S.sel?`<div class="explain"><p style="font-weight:600">${S.sel===q.correct?'<span style="color:var(--success)">✓ Correct</span>':'<span style="color:var(--error)">✕ Not quite</span>'}</p><p class="why">${esc(q.why)}</p></div>`:''}
+      ${S.sel?`<div class="explain"><p style="font-weight:600">${S.sel===q.correct?'<span style="color:var(--success-ink)">✓ Correct</span>':'<span style="color:var(--error-ink)">✕ Not quite</span>'}</p><p class="why">${esc(q.why)}</p></div>`:''}
     </div>
     <div style="display:flex;justify-content:flex-end" class="mt3">
       <button class="btn btn-primary" ${S.sel?'':'disabled'} onclick="studyNext()">${S.idx===S.qs.length-1?'Finish chapter':'Next question'}</button>
@@ -920,10 +731,10 @@ function vRun(){
           return `<button class="${c}" onclick="nav(${i})" aria-label="Question ${i+1}">${i+1}</button>`;
         }).join('')}</div>
         <div class="legend">
-          <span><i class="swatch" style="background:var(--navy-100)"></i>Answered</span>
-          <span><i class="swatch" style="background:var(--gold-100);border:1px solid var(--gold)"></i>Flagged</span>
-          <span><i class="swatch" style="background:#fff;border:1px solid var(--navy-100)"></i>Unanswered</span>
-          <span><i class="swatch" style="background:var(--navy)"></i>Current</span>
+          <span><i class="swatch" style="background:var(--border)"></i>Answered</span>
+          <span><i class="swatch" style="background:var(--accent-wash-2);border:1px solid var(--accent)"></i>Flagged</span>
+          <span><i class="swatch" style="background:var(--surface);border:1px solid var(--border-strong)"></i>Unanswered</span>
+          <span><i class="swatch" style="background:var(--ink)"></i>Current</span>
         </div>
         <button class="btn btn-outline btn-sm mt3" style="width:100%" onclick="T.confirm=true;render()">Review &amp; submit</button>
       </aside>
@@ -932,8 +743,8 @@ function vRun(){
       <h3>Submit this test?</h3>
       <dl>
         <div><dt>Questions answered</dt><dd>${answered}/${T.qs.length}</dd></div>
-        <div><dt>Flagged for review</dt><dd style="color:var(--gold-600)">${T.flags.size}</dd></div>
-        <div><dt>Unanswered</dt><dd style="color:var(--error)">${T.qs.length-answered}</dd></div>
+        <div><dt>Flagged for review</dt><dd style="color:var(--accent-ink)">${T.flags.size}</dd></div>
+        <div><dt>Unanswered</dt><dd style="color:var(--error-ink)">${T.qs.length-answered}</dd></div>
       </dl>
       <div class="row mt3">
         <button class="btn btn-outline" onclick="T.confirm=false;render()">Keep reviewing</button>
@@ -954,10 +765,10 @@ function chapterBreakdown(){
   return `<div class="card mt3"><h3 style="font-size:1.05rem">Your score by chapter</h3>
     <p class="muted" style="font-size:.85rem;margin-top:.25rem">Chapters under 75% are marked so you know where to revise next.</p>
     <div class="mt3">${list.sort((a,b)=>a.pct-b.pct).map(r=>`<div style="margin-bottom:.75rem">
-      <div style="display:flex;justify-content:space-between;gap:1rem;font-size:.88rem"><span>${esc(r.title)}</span><strong style="color:${r.pct>=75?'var(--success)':'var(--error)'}">${r.c}/${r.t} &middot; ${r.pct}%</strong></div>
-      <div style="height:8px;background:var(--navy-50);border-radius:99px;overflow:hidden;margin-top:.25rem" role="img" aria-label="${esc(r.title)}: ${r.pct} per cent"><div style="height:100%;width:${r.pct}%;background:${r.pct>=75?'var(--success)':'var(--gold)'}"></div></div>
+      <div style="display:flex;justify-content:space-between;gap:1rem;font-size:.88rem"><span>${esc(r.title)}</span><strong style="color:${r.pct>=75?'var(--success-ink)':'var(--error-ink)'}">${r.c}/${r.t} &middot; ${r.pct}%</strong></div>
+      <div style="height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:.25rem" role="img" aria-label="${esc(r.title)}: ${r.pct} per cent"><div style="height:100%;width:${r.pct}%;background:${r.pct>=75?'var(--success)':'var(--accent-ink)'}"></div></div>
     </div>`).join('')}</div>
-    ${showWeak?`<div class="row mt2" style="justify-content:flex-start"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${weak.slug}')">Revise: ${esc(weak.title)}</button><button class="btn btn-outline btn-sm" onclick="startStudy('${weak.slug}')">Practise it</button></div>`:'<p class="mt2" style="font-size:.88rem;color:var(--success);font-weight:700">Every chapter is at or above the pass line. Try a different mock to confirm.</p>'}
+    ${showWeak?`<div class="row mt2" style="justify-content:flex-start"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${weak.slug}')">Revise: ${esc(weak.title)}</button><button class="btn btn-outline btn-sm" onclick="startStudy('${weak.slug}')">Practise it</button></div>`:'<p class="mt2" style="font-size:.88rem;color:var(--success-ink);font-weight:700">Every chapter is at or above the pass line. Try a different mock to confirm.</p>'}
   </div>`;
 }
 
@@ -975,9 +786,9 @@ function vResult(){
         ${missedBtn()}
       </div>
       <dl class="breakdown">
-        <div><dt>Correct</dt><dd style="color:var(--success)">${r.correct}</dd></div>
-        <div><dt>Incorrect</dt><dd style="color:var(--error)">${r.incorrect}</dd></div>
-        <div><dt>Unanswered</dt><dd style="color:var(--navy-400)">${r.unanswered}</dd></div>
+        <div><dt>Correct</dt><dd style="color:var(--success-ink)">${r.correct}</dd></div>
+        <div><dt>Incorrect</dt><dd style="color:var(--error-ink)">${r.incorrect}</dd></div>
+        <div><dt>Unanswered</dt><dd style="color:var(--text-2)">${r.unanswered}</dd></div>
       </dl>
     </div>
     ${chapterBreakdown()}
@@ -996,14 +807,14 @@ function vResult(){
     <div class="grid mt3">
       ${T.qs.map((q,i)=>{ const sel=T.answers[q.id];
         return `<div class="qcard">
-          <div class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-400)">Question ${i+1}</div>
+          <div class="num" style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)">Question ${i+1}</div>
           <p class="qtext mt1">${esc(q.text)}</p>
           <div class="answers mt2">${optsOf(q).map(l=>{
             let cls='ans '+(l===q.correct?'correct':(sel===l?'wrong':'dim'));
             return `<button class="${cls}" disabled><span class="letter">${l}</span><span class="txt">${esc(q[l])}</span>
               ${l===q.correct?'<span class="badge-ico ok">✓</span>':''}
               ${sel===l&&l!==q.correct?'<span class="badge-ico no">✕</span>':''}</button>`}).join('')}</div>
-          <div class="explain"><p class="meta">Your answer: <strong style="color:var(--navy)">${sel||'Not answered'}</strong> · Correct answer: <strong style="color:var(--success)">${q.correct}</strong></p>
+          <div class="explain"><p class="meta">Your answer: <strong style="color:var(--text)">${sel||'Not answered'}</strong> · Correct answer: <strong style="color:var(--success-ink)">${q.correct}</strong></p>
           <p class="why">${esc(q.why)}</p>
           ${LESSONS[q.ch]?`<p class="mt2"><button class="btn btn-secondary btn-sm" onclick="go('lesson-${q.ch}')">Read the lesson: ${esc(chTitle(q.ch))}</button></p>`:''}</div>
         </div>`}).join('')}
@@ -1020,7 +831,7 @@ function vResult(){
 function legalPage(title, body){
   return `<div class="page"><div class="narrow">
     <h1 style="font-size:1.8rem">${title}</h1>
-    <div class="mt3" style="font-size:.95rem;color:var(--navy-600)">${body}</div>
+    <div class="mt3" style="font-size:.95rem;color:var(--text-2)">${body}</div>
   </div></div>`;
 }
 
@@ -1120,18 +931,18 @@ function vDash(){
     <h1 style="font-size:1.9rem">My progress</h1>
     <p class="muted mt1">Saved in this browser only \u2014 no account, nothing sent to a server.</p>
     <div class="grid grid-3 mt4">
-      ${[['Tests completed',attempts.length,''],['Tests passed',passed,'color:var(--success)'],
-         ['Average score',avg+'%',''],['Best score',best+'%','color:var(--gold-600)'],
+      ${[['Tests completed',attempts.length,''],['Tests passed',passed,'color:var(--success-ink)'],
+         ['Average score',avg+'%',''],['Best score',best+'%','color:var(--accent-ink)'],
          ['Questions answered',totalQs,''],['Overall accuracy',accuracy+'%','']]
-        .map(x=>`<div class="card"><p style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-400)">${x[0]}</p>
-        <p style="font-family:Fraunces,serif;font-size:1.6rem;font-weight:700;margin-top:.2rem;${x[2]}">${x[1]}</p></div>`).join('')}
+        .map(x=>`<div class="card"><p style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)">${x[0]}</p>
+        <p style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin-top:.2rem;${x[2]}">${x[1]}</p></div>`).join('')}
     </div>
     <div class="grid grid-2 mt6" style="align-items:start">
       <div><h2 style="font-size:1.2rem">Accuracy by chapter</h2>
         <div class="mt3">${perCh.map(c=>`<div style="margin-bottom:1rem">
           <div style="display:flex;justify-content:space-between;font-size:.85rem"><span style="font-weight:500">${c.t}</span>
           <span class="muted">${c.acc===null?'Not attempted':c.acc+'%'}</span></div>
-          <div class="bar"><i style="width:${c.acc||0}%;background:${c.acc>=75?'var(--success)':c.acc>=50?'var(--gold)':'var(--error)'}"></i></div>
+          <div class="bar"><i style="width:${c.acc||0}%;background:${c.acc>=75?'var(--success)':c.acc>=50?'var(--accent-ink)':'var(--error)'}"></i></div>
         </div>`).join('')}</div>
         <button class="btn btn-secondary mt2" ${weakCount?'':'disabled'} onclick="startWeak()">
           Practise my weak areas${weakCount?' ('+weakCount+')':''}</button>
@@ -1141,7 +952,7 @@ function vDash(){
         <div class="mt3">${attempts.slice().reverse().slice(0,10).map(h=>`<div class="card" style="padding:1rem;margin-bottom:.6rem">
           <div class="chapter-row"><div><p style="font-weight:600;font-size:.92rem">${esc(h.title)}</p>
           <p class="muted" style="font-size:.75rem">${new Date(h.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div>
-          <span class="pill" style="${h.passed?'background:#DFF1E5;color:var(--success)':''}">${h.correct}/${h.total} \u00b7 ${h.passed?'Pass':'Fail'}</span></div>
+          <span class="pill" style="${h.passed?'background:var(--success-wash);color:var(--success-ink)':''}">${h.correct}/${h.total} \u00b7 ${h.passed?'Pass':'Fail'}</span></div>
         </div>`).join('')}</div>
         <button class="btn btn-outline btn-sm mt2" onclick="if(confirm('Clear all saved progress on this device? This cannot be undone.'))clearProgress()">Clear saved progress</button>
       </div>
@@ -1236,5 +1047,6 @@ if(history.replaceState) history.replaceState({v:view,d:0},'',location.href);
 render();
 renderConsent();
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>
