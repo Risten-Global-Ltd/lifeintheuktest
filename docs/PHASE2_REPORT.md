@@ -69,7 +69,7 @@ Same method as the Phase 1 baseline (4× CPU, slow-4G emulation, local uncompres
 LCP is not like-for-like: in Phase 1 fonts were blocked in the sandbox, so no font bytes were fetched. Now the stylesheet (26 KB) and two fonts (70 KB) are real requests. The dominant cost is unchanged: the home content is drawn by a 518 KB inline script. Phase 3 will pre-render the hero in static HTML and inline critical CSS, which is the proper LCP fix. Production (Brotli, CDN, HTTP/2) will be faster than this emulation. INP was not separately measured (no heavy interactions found). Please re-measure on the live site with PageSpeed Insights once a preview exists.
 
 ## 8. Regression results
-- Baseline suite: **59/59** checks on app and new pages. The one previous miss, Google's verification file, is not a page and is excluded as before.
+- Baseline suite: **59 of 60** checks pass (was 56 of 57). The one miss is the same as before: Google's verification file is not a normal page.
 - All five content fingerprints and every per-lesson hash are **identical** to Phase 1: 904 questions, 30 mocks, 10 units, 17 lessons, unchanged.
 - Retake / Retry suite: 31/31 on `main` before the push. Page scripts pass `node --check`.
 - No page errors in any preview run.
