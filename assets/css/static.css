@@ -66,3 +66,9 @@ ul.tight li{margin-bottom:.15rem}
 /* Ads (still hidden until a network is approved) */
 .adslot{display:none;min-height:90px;margin:2rem 0;border-radius:var(--radius);background:var(--surface-2);align-items:center;justify-content:center}
 html[data-ads="on"] .adslot{display:flex}
+
+.bookpair{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+.bookpair figure{margin:0;text-align:center}
+.bookpair figcaption,.wrapfig figcaption{margin-top:.5rem;font-size:.85rem;color:var(--text-2);text-align:center}
+.wrapfig{margin:0 auto 2rem;max-width:760px}
+.wrapfig img{display:block;width:100%;height:auto;border-radius:.4rem;box-shadow:var(--shadow-md)}
