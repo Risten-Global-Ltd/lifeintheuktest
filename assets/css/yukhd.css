@@ -376,7 +376,7 @@ footer.foot .disclaim{font-size:.75rem;color:var(--on-deep-3);margin-top:var(--s
 .journey h3{font-size:1.05rem}
 .journey p{font-size:.85rem;color:var(--text-2);margin-top:.3rem}
 .showcase{display:grid;gap:var(--s-6);align-items:center;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.showcase .covers{display:flex;gap:var(--s-5);justify-content:center;flex-wrap:wrap}
+.showcase .covers{display:flex;gap:var(--s-4);justify-content:center;flex-wrap:wrap}
 .showcase .covers img{display:block;border-radius:.35rem;box-shadow:var(--shadow-md);height:auto}
 .split{display:grid;gap:var(--s-6);align-items:center;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .closing{background:var(--deep);color:var(--on-deep);text-align:center;padding:5rem 0}
