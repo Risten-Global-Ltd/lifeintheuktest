@@ -72,3 +72,5 @@ html[data-ads="on"] .adslot{display:flex}
 .bookpair figcaption,.wrapfig figcaption{margin-top:.5rem;font-size:.85rem;color:var(--text-2);text-align:center}
 .wrapfig{margin:0 auto 2rem;max-width:760px}
 .wrapfig img{display:block;width:100%;height:auto;border-radius:.4rem;box-shadow:var(--shadow-md)}
+.bookpair{align-items:flex-end}.bookpair figure.paper img{width:min(480px,100%)}.bookpair figure.paper{flex:0 1 480px}
+.bookwrap .bookpair{width:100%}.bookpair figure.paper{flex:0 1 430px}.bookpair figure.paper img{width:100%}
