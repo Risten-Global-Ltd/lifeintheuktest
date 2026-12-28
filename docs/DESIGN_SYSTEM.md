@@ -22,10 +22,10 @@ Self-hosted variable WOFF2 in `/fonts` (latin + latin-ext, `unicode-range` so ex
 Scale: `--fs-xs .75` · `sm .875` · `md 1` · `lg 1.125` · `xl 1.35` · `2xl clamp(1.5,…,1.9)` · `3xl clamp(1.9,…,2.75)` · `hero clamp(2.25,…,4)` rem. Body line-height 1.6; prose 1.75.
 
 ## 3. Colour tokens (semantic, themed)
-Brand constants: Midnight Navy `#0B1830`, Heritage Gold `#B39349`, Ivory `#F8F6F0`, Slate `#536176`, Border `#E2E7EE`, Success `#16865C`, Error `#C94040`.
+Brand constants: Midnight Navy `#0B1830`, Heritage Gold `#B39349`, Ivory `#F2EFE8`, Slate `#536176`, Border `#E2E7EE`, Success `#16865C`, Error `#C94040`.
 | Token | Light | Dark | Purpose |
 |---|---|---|---|
-| `--bg` | #F8F6F0 | #0B1830 | page |
+| `--bg` | #F2EFE8 | #0B1830 | page |
 | `--surface` / `-2` / `-3` | #FFF / #F2EFE6 / #E9E5D8 | #13233F / #1A2D4D / #223A5F | cards, raised, pressed |
 | `--text` / `-2` / `-3` | #0B1830 / #536176 / #6A7688 | #F3EFE4 / #B4BFD0 / #93A1B8 | text (`-3` large/UI only) |
 | `--border` / `--control-border` | #E2E7EE / #7D8A9C | #2A3C5C / #6F86AA | decorative lines / control edges (≥3:1) |

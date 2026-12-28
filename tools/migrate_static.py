@@ -6,7 +6,7 @@ src=open('tools/build_pages.py',encoding='utf-8').read(); src=src[:src.find('def
 ns={}; exec(src,ns)
 HEADER,FOOTER=ns['HEADER'],ns['FOOTER']
 THEME=re.search(r"<script>\(function\(\)\{\{try.*?</script>",ns['HEAD'],re.S).group(0).replace('{{','{').replace('}}','}')
-HEADLINKS='<meta name="theme-color" content="#F8F6F0">\n'+THEME+'''
+HEADLINKS='<meta name="theme-color" content="#F2EFE8">\n'+THEME+'''
 <link rel="preload" href="/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/PlayfairDisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/yukhd.css">

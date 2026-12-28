@@ -8,7 +8,7 @@
   function resolve(p){ return p==='dark'||(p==='system'&&mq.matches)?'dark':'light'; }
   function apply(p){
     var t=resolve(p); root.setAttribute('data-theme',t); root.setAttribute('data-theme-pref',p); root.style.colorScheme=t;
-    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t==='dark'?'#0B1830':'#F8F6F0');
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t==='dark'?'#0B1830':'#F2EFE8');
     document.querySelectorAll('[data-theme-set]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set')===p)); });
   }
   window.setTheme=function(p){ try{ if(p==='system') localStorage.removeItem(KEY); else localStorage.setItem(KEY,p); }catch(e){} apply(p); };
