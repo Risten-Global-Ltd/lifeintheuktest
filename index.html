@@ -468,6 +468,13 @@ function missedBtn(){
   const n=missedQs().length;
   return n?`<button class="btn btn-secondary" onclick="retakeMissed()">Retry the ${n} I missed</button>`:'';
 }
+function nextTestBtn(){
+  const src=T&&T.src;
+  if(!src||src.kind!=='set'||src.i+1>=SETS.length) return '';
+  const n=src.i+1;
+  const t=(SET_META[n]&&SET_META[n].t)||('Practice Test '+(n+1));
+  return `<button class="btn btn-primary" onclick="startSet(${n})" aria-label="Start the next test: ${esc(t)}">Next test \u2192</button>`;
+}
 function retakeLabel(){
   const s=T&&T.src;
   return (s&&s.kind==='rand'&&!s.pool)?'\u21bb Try a new set of '+s.count+' questions':'\u21bb Retake this test';
@@ -882,6 +889,7 @@ function vResult(){
       ${!r.passed?`<p class="muted mt2">You need ${Math.ceil(r.total*0.75)} correct answers to reach the practice pass mark.</p>`:''}
       <div class="row mt3" style="justify-content:center">
         <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
+      ${nextTestBtn()}
         ${missedBtn()}
       </div>
       <dl class="breakdown">
@@ -898,8 +906,9 @@ function vResult(){
     <div class="adslot" data-ad-slot="results-top" aria-hidden="true"></div>
     <div class="row mt3">
       <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
+      ${nextTestBtn()}
       ${missedBtn()}
-      <button class="btn btn-outline" onclick="go('tests')">Take another test</button>
+      <button class="btn btn-outline" onclick="go('tests')">Back to all tests</button>
       <button class="btn btn-secondary" onclick="go('dashboard')">View progress</button>
     </div>
     <h2 style="font-size:1.35rem" class="mt6">Review your answers</h2>
@@ -920,8 +929,9 @@ function vResult(){
     </div>
     <div class="row mt4">
       <button class="btn btn-primary" onclick="retake()">${retakeLabel()}</button>
+      ${nextTestBtn()}
       ${missedBtn()}
-      <button class="btn btn-outline" onclick="go('tests')">Take another test</button>
+      <button class="btn btn-outline" onclick="go('tests')">Back to all tests</button>
     </div>
   </div></div>`;
 }
